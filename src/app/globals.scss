@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 /* styles/components.module.css */
 .buttonPrimary {
   @apply bg-blue-500 text-white rounded px-4 py-2 hover:bg-blue-600;
@@ -20,4 +24,9 @@
 /* landingPageクラスにアニメーションを適用 */
 .landingPage {
   animation: landingBg 5s linear forwards;
+}
+
+/* globals.css */
+body {
+  background-color: oklch(82.8% 0.111 230.318);
 }

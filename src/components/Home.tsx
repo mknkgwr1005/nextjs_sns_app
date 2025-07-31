@@ -1,12 +1,11 @@
 import { useRouter } from "next/navigation";
 import React from "react";
-import styles from "../styles/components.module.scss";
 
 const Home = () => {
   const router = useRouter();
   return (
     <div
-      className={styles.landingPage}
+      className="landingPage"
       style={{ backgroundImage: "@/public/racoon_image.png" }}
     >
       <div className="flex h-screen w-full">
@@ -20,9 +19,9 @@ const Home = () => {
             <button
               type="button"
               aria-label="signup"
-              className={styles.buttonPrimary}
+              className="buttonPrimary"
               onClick={() => router.push("/signup")}
-              >
+            >
               新規登録はこちら
             </button>
           </div>
@@ -30,7 +29,7 @@ const Home = () => {
             <button
               type="button"
               aria-label="login"
-              className={styles.buttonSecondary}
+              className="buttonSecondary"
               onClick={() => router.push("/login")}
             >
               すでにユーザーの方はこちら
