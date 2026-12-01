@@ -1,0 +1,1 @@
+export { latestPosts } from "./apiResponses";

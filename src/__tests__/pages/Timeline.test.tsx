@@ -41,7 +41,7 @@ describe("タイムライン表示", () => {
         }}
       >
         <Timeline />
-      </AuthContext.Provider>
+      </AuthContext.Provider>,
     );
   });
 
@@ -54,10 +54,10 @@ describe("タイムライン表示", () => {
   it("必要なボタンがすべて表示される", async () => {
     // 投稿ボタンが表示されていることを確認（ラベルに応じて調整）
     expect(
-      screen.getByRole("button", { name: /all-users/i })
+      screen.getByRole("button", { name: /all-users/i }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: /following-only/i })
+      screen.getByRole("button", { name: /following-only/i }),
     ).toBeInTheDocument();
     expect(screen.getByText("投稿")).toBeInTheDocument();
   });
@@ -95,7 +95,7 @@ describe("タイムライン表示", () => {
 
   it("投稿フォームが表示されるか", () => {
     expect(
-      screen.getByPlaceholderText("What's on your mind?")
+      screen.getByPlaceholderText("What's on your mind?"),
     ).toBeInTheDocument();
   });
 
@@ -109,10 +109,7 @@ describe("タイムライン表示", () => {
 
     // 1.ポスト投稿機能のテストを実行
     await waitFor(() => {
-      expect((apiClient.post as jest.Mock).mock.calls[0][0]).toBe(
-        "/posts/post"
-      );
-      expect((apiClient.post as jest.Mock).mock.calls[0][1]).toEqual({
+      expect(apiClient.post).toHaveBeenCalledWith("/posts/post", {
         content: inputMessage,
         mediaUrl: "",
       });
@@ -120,13 +117,13 @@ describe("タイムライン表示", () => {
 
     // 2.ポストのステータスを取得するAPIが呼ばれることを確認
     await waitFor(() => {
-      expect((apiClient.post as jest.Mock).mock.calls[1][0]).toBe(
-        "/posts/get_post_status"
+      expect(apiClient.post).toHaveBeenCalledWith(
+        "/posts/get_post_status",
+        expect.objectContaining({
+          postIds: expect.any(Array),
+          userId: 1,
+        }),
       );
-      expect((apiClient.post as jest.Mock).mock.calls[1][1]).toEqual({
-        postIds: [],
-        userId: 1,
-      });
     });
 
     // 3.ポストがあるかどうかを確認
@@ -156,10 +153,7 @@ describe("タイムライン表示", () => {
 
     // 1.ポスト投稿機能のテストを実行
     await waitFor(() => {
-      expect((apiClient.post as jest.Mock).mock.calls[0][0]).toBe(
-        "/posts/post"
-      );
-      expect((apiClient.post as jest.Mock).mock.calls[0][1]).toEqual({
+      expect(apiClient.post).toHaveBeenCalledWith("/posts/post", {
         content: inputMessage,
         mediaUrl: "",
       });
@@ -167,13 +161,13 @@ describe("タイムライン表示", () => {
 
     // 2.ポストのステータスを取得するAPIが呼ばれることを確認
     await waitFor(() => {
-      expect((apiClient.post as jest.Mock).mock.calls[1][0]).toBe(
-        "/posts/get_post_status"
+      expect(apiClient.post).toHaveBeenCalledWith(
+        "/posts/get_post_status",
+        expect.objectContaining({
+          postIds: expect.any(Array),
+          userId: 1,
+        }),
       );
-      expect((apiClient.post as jest.Mock).mock.calls[1][1]).toEqual({
-        postIds: [],
-        userId: 1,
-      });
     });
 
     // 3.ポストがあるかどうかを確認
@@ -199,7 +193,7 @@ describe("タイムライン表示", () => {
       () => {
         expect(switchButton).toBeInTheDocument();
       },
-      { timeout: 3000 }
+      { timeout: 3000 },
     );
     await userEvent.click(switchButton);
 

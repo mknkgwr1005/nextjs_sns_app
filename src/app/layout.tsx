@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.scss";
 import { AuthProvider } from "../context/auth";
 import LayoutWithSidebar from "@/components//LayoutWithSidebar";
+import MockServiceWorkerProvider from "@/components/MockServiceWorkerProvider";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -19,9 +20,11 @@ export default function RootLayout({
   return (
     <html lang="ja">
       <body className={inter.className}>
-        <AuthProvider>
-          <LayoutWithSidebar>{children}</LayoutWithSidebar>
-        </AuthProvider>
+        <MockServiceWorkerProvider>
+          <AuthProvider>
+            <LayoutWithSidebar>{children}</LayoutWithSidebar>
+          </AuthProvider>
+        </MockServiceWorkerProvider>
       </body>
     </html>
   );

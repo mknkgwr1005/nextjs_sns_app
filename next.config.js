@@ -11,6 +11,12 @@ const nextConfig = {
     ],
     domains: ["cnamzbamcnofbmmuyozh.supabase.co"],
   },
+  webpack: (config, { isServer }) => {
+    if (isServer) {
+      config.resolve.alias["msw/browser"] = false;
+    }
+    return config;
+  },
 };
 
 module.exports = nextConfig;

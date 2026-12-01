@@ -1,62 +1,79 @@
-import { cookies } from "next/headers";
-import { Profile } from "@/types/Profile";
-import { Post } from "@/types/Post";
+"use client";
+
+import { useEffect, useState } from "react";
+import Cookies from "js-cookie";
+import apiClient from "@/lib/apiClient";
 import { UserProfileContent } from "@/components/UserProfileContent";
 
-// NavBarでhref化したuserIdを取得する
-type Params = {
-  userId: string;
+type Props = {
+  params: {
+    userId: string;
+  };
 };
 
-export const dynamic = "force-dynamic"; // SSR強制（オプション）
+type ProfileData = {
+  userId: number;
+  bio: string | null;
+  profileImageUrl: string | null;
+  user: {
+    username: string;
+  };
+};
 
-export default async function UserProfilePage({ params }: { params: Params }) {
-  const cookieStore = cookies();
-  const token = cookieStore.get("token")?.value; // 🔑 ここで取得
+type ProfilePostData = {
+  id: number;
+  content: string;
+  createdAt: string;
+  author: {
+    username: string;
+  };
+};
 
-  let profile: Profile | null = null;
-  let posts: Post[] = [];
+export default function UserProfilePage({ params }: Props) {
+  const [profile, setProfile] = useState<ProfileData | null>(null);
+  const [posts, setPosts] = useState<ProfilePostData[]>([]);
+  const [token, setToken] = useState<string>();
+  const [isLoading, setIsLoading] = useState(true);
+  const [hasError, setHasError] = useState(false);
 
-  const baseUrl =
-    process.env.NODE_ENV === "production"
-      ? process.env.NEXT_PUBLIC_API_URL
-      : process.env.NEXT_PUBLIC_API_FOR_LOCAL;
-
-  try {
-    /**
-     * プロフィール情報を取得
-     */
-    const profileRes = await fetch(
-      `${baseUrl}/users/profile/${params.userId}`,
-      {
-        headers: {
-          "Content-Type": "application/json",
-        },
-        cache: "no-store", // SSRで毎回取得
-      }
+  useEffect(() => {
+    let isMounted = true;
+    setToken(
+      Cookies.get("token") ?? localStorage.getItem("auth_token") ?? undefined,
     );
 
-    if (!profileRes.ok) throw new Error("プロフィール取得失敗");
-    profile = await profileRes.json();
+    Promise.all([
+      apiClient.get<ProfileData>(`/users/profile/${params.userId}`),
+      apiClient.get<ProfilePostData[]>(`/posts/${params.userId}`),
+    ])
+      .then(([profileResponse, postsResponse]) => {
+        if (!isMounted) return;
+        setProfile(profileResponse.data);
+        setPosts(postsResponse.data);
+      })
+      .catch((error: unknown) => {
+        console.error("プロフィール情報の取得に失敗しました", error);
+        if (isMounted) setHasError(true);
+      })
+      .finally(() => {
+        if (isMounted) setIsLoading(false);
+      });
 
-    /**
-     * 投稿一覧を取得
-     */
-    const postRes = await fetch(`${baseUrl}/posts/${params.userId}`, {
-      cache: "no-store", // SSRで毎回取得
-    });
+    return () => {
+      isMounted = false;
+    };
+  }, [params.userId]);
 
-    if (!postRes.ok) throw new Error("投稿取得失敗");
-    posts = await postRes.json();
-  } catch (error) {
-    console.error("データ取得エラー:", error);
+  if (isLoading) {
+    return <div className="text-center mt-10">読み込み中...</div>;
+  }
+  if (hasError || !profile) {
     return (
       <div className="text-center mt-10">プロフィールが見つかりません。</div>
     );
   }
+
   return (
-    <div>
-      <UserProfileContent profile={profile} posts={posts} token={token} />
-    </div>
+    <UserProfileContent profile={profile} posts={posts} token={token} />
   );
 }
