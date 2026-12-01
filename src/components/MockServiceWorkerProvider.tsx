@@ -7,17 +7,15 @@ type Props = {
 };
 
 export default function MockServiceWorkerProvider({ children }: Props) {
-  const [isReady, setIsReady] = useState(
-    () => process.env.NODE_ENV !== "development",
-  );
   const [startupError, setStartupError] = useState<string | null>(null);
 
   const shouldStartMocks =
     process.env.NODE_ENV === "development" ||
     process.env.NEXT_PUBLIC_ENABLE_MOCKS === "true";
+  const [isReady, setIsReady] = useState(() => !shouldStartMocks);
 
   useEffect(() => {
-    if (shouldStartMocks) return;
+    if (!shouldStartMocks) return;
 
     let isMounted = true;
     import("../__mocks__/browser")
@@ -37,7 +35,7 @@ export default function MockServiceWorkerProvider({ children }: Props) {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [shouldStartMocks]);
 
   if (startupError) {
     return (
