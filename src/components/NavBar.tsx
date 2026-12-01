@@ -6,7 +6,11 @@ import apiClient from "../lib/apiClient";
 import { useEffect, useState } from "react";
 import ProfileIcon from "./icons/ProfileIcon";
 
-const NavBar = () => {
+type Props = {
+  isMobile: boolean;
+};
+
+const NavBar = ({ isMobile }: Props) => {
   const { user, logout } = useAuth();
   const [imageUrl, setImageUrl] = useState("");
 
@@ -20,6 +24,14 @@ const NavBar = () => {
     }
   };
 
+  const changeBarClass = () => {
+    if (isMobile) {
+      return "h-screen w-full bg-white border-r shadow-sm flex flex-row justify-between p-4";
+    } else {
+      return "h-screen w-[200px] bg-white border-r shadow-sm flex flex-col justify-between p-4";
+    }
+  };
+
   useEffect(() => {
     getProfileInfo();
   }, [user]);
@@ -27,7 +39,7 @@ const NavBar = () => {
   if (!user) return null;
 
   return (
-    <aside className="h-screen w-[200px] bg-white border-r shadow-sm flex flex-col justify-between p-4">
+    <aside className={changeBarClass()}>
       <div className="space-y-6" data-testid="nav-bar">
         <h1 className="flex flex-row text-2xl font-bold text-center">
           <Link href="/" aria-label="go_home">
