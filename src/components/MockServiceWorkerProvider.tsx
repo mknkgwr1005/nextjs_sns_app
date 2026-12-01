@@ -12,8 +12,12 @@ export default function MockServiceWorkerProvider({ children }: Props) {
   );
   const [startupError, setStartupError] = useState<string | null>(null);
 
+  const shouldStartMocks =
+    process.env.NODE_ENV === "development" ||
+    process.env.NEXT_PUBLIC_ENABLE_MOCKS === "true";
+
   useEffect(() => {
-    if (process.env.NODE_ENV !== "development") return;
+    if (shouldStartMocks) return;
 
     let isMounted = true;
     import("../__mocks__/browser")
