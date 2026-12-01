@@ -4,7 +4,6 @@ import apiClient from "../lib/apiClient";
 import { Post as PostType } from "../types/Post";
 import Post from "./Post";
 import type { PostStatusesData } from "../types/PostStatusesData"; // Adjust the path as needed
-import styles from "../styles/components.module.scss";
 
 type Props = {
   isOpen: boolean;
@@ -98,7 +97,7 @@ export const CommentModal = ({
               <button
                 aria-label="post-reply"
                 type="submit"
-                className={styles.buttonPrimary}
+                className="buttonPrimary"
                 onClick={handleSubmit}
               >
                 リプライ

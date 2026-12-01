@@ -1,3 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+//レスポンシブ対応
+
+@media screen and (max-width: 959px) {
+  /* 959px以下に適用されるCSS（タブレット用） */
+  main {
+    max-width: fit-content;
+  }
+}
+@media screen and (max-width: 480px) {
+  /* 480px以下に適用されるCSS（スマホ用） */
+  main {
+    max-width: fit-content;
+  }
+}
+
 /* styles/components.module.css */
 .buttonPrimary {
   @apply bg-blue-500 text-white rounded px-4 py-2 hover:bg-blue-600;
@@ -20,4 +39,9 @@
 /* landingPageクラスにアニメーションを適用 */
 .landingPage {
   animation: landingBg 5s linear forwards;
+}
+
+/* globals.css */
+body {
+  background-color: oklch(82.8% 0.111 230.318);
 }

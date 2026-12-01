@@ -10,7 +10,6 @@ import { useCallback } from "react";
 import { PostStatusesData } from "../types/PostStatusesData";
 import ImageIcon from "./icons/ImageIcon";
 import Image from "next/image";
-import styles from "../styles/components.module.scss";
 import { supabase } from "../lib/supabaseClient";
 
 const Timeline = () => {
@@ -247,7 +246,7 @@ const Timeline = () => {
                       <button
                         type="submit"
                         aria-label="post"
-                        className={styles.buttonPrimary}
+                        className="buttonPrimary"
                       >
                         投稿
                       </button>

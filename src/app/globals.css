@@ -1,3 +1,45 @@
+@charset "UTF-8";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+@media screen and (max-width: 959px) {
+  /* 959px以下に適用されるCSS（タブレット用） */
+  main {
+    max-width: -moz-fit-content;
+    max-width: fit-content;
+  }
+}
+@media screen and (max-width: 480px) {
+  /* 480px以下に適用されるCSS（スマホ用） */
+  main {
+    max-width: -moz-fit-content;
+    max-width: fit-content;
+  }
+}
+/* styles/components.module.css */
+.buttonPrimary {
+  @apply bg-blue-500 text-white rounded px-4 py-2 hover:bg-blue-600;
+}
+
+.buttonSecondary {
+  @apply bg-neutral-100 text-black rounded px-4 py-2 hover:bg-sky-100;
+}
+
+/* アニメーションの定義 */
+@keyframes landingBg {
+  from {
+    background-color: rgb(0, 140, 255);
+  }
+  to {
+    background-color: skyblue;
+  }
+}
+/* landingPageクラスにアニメーションを適用 */
+.landingPage {
+  animation: landingBg 5s linear forwards;
+}
+
+/* globals.css */
+body {
+  background-color: oklch(82.8% 0.111 230.318deg);
+}/*# sourceMappingURL=globals.css.map */

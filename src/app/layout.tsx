@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import "./globals.css";
+import "./globals.scss";
 import { AuthProvider } from "../context/auth";
 import LayoutWithSidebar from "@/components//LayoutWithSidebar";
 
@@ -18,10 +18,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja">
-      <body
-        className={inter.className}
-        style={{ backgroundColor: "oklch(82.8% 0.111 230.318)" }}
-      >
+      <body className={inter.className}>
         <AuthProvider>
           <LayoutWithSidebar>{children}</LayoutWithSidebar>
         </AuthProvider>

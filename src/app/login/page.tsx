@@ -4,7 +4,6 @@ import React, { useEffect, useState } from "react";
 import apiClient from "../../lib/apiClient";
 import { useAuth } from "../../context/auth";
 import Cookies from "js-cookie";
-import styles from "../../styles/components.module.scss";
 import SpinningIcon from "@/components/icons/SpinningIcon";
 
 function Login() {
@@ -114,7 +113,7 @@ function Login() {
               <button
                 type="submit"
                 aria-label="login"
-                className={styles.buttonPrimary}
+                className="buttonPrimary"
                 onClick={(e) => {
                   handleSubmit(e);
                 }}
