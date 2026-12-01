@@ -24,10 +24,9 @@ const LayoutWithSidebar = ({ children }: { children: React.ReactNode }) => {
     }
   };
 
-  const screenWidth = window.innerWidth;
   // 初期レンダリング後に画面幅を取得する
   useEffect(() => {
-    setIsMobile(screenWidth < 480); // モバイルのサイズの基準を480px以下に設定
+    setIsMobile(window.innerWidth < 480); // モバイルのサイズの基準を480px以下に設定
   }, []); // 一度だけ実行するために空の依存配列
 
   if (!user) {
