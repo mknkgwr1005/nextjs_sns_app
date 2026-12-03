@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useContext } from "react";
 import apiClient from "../lib/apiClient";
 import Post from "./Post";
 import { useAuth } from "../context/auth";
@@ -11,6 +11,7 @@ import { PostStatusesData } from "../types/PostStatusesData";
 import ImageIcon from "./icons/ImageIcon";
 import Image from "next/image";
 import { supabase } from "../lib/supabaseClient";
+import { commonContext } from "@/context/context";
 
 const Timeline = () => {
   const [postText, setPostText] = useState<string>("");
@@ -108,34 +109,33 @@ const Timeline = () => {
     e.preventDefault();
     await post();
   };
+  const { shouldStartMocks } = useContext(commonContext);
 
   const post = async () => {
     try {
       let mediaUrl = "";
-      const formData = new FormData();
       if (imageFile) {
-        // ファイルをFormDataに追加
-        formData.append("file", imageFile);
+        if (shouldStartMocks) {
+          mediaUrl = imagePreviewUrl;
+        } else {
+          const id = crypto.randomUUID();
+          const fileExt = imageFile.name.split(".").pop();
+          const filePath = `${id}.${fileExt}`;
 
-        const id = crypto.randomUUID();
-        const fileExt = imageFile.name.split(".").pop();
-        const filePath = `${id}.${fileExt}`;
+          const { error } = await supabase.storage
+            .from("post-images")
+            .upload(filePath, imageFile, {
+              cacheControl: "3600",
+              upsert: false,
+            });
+          if (error) throw error;
 
-        // Supabaseにファイルをアップロード
-        const { error } = await supabase.storage
-          .from("post-images")
-          .upload(filePath, imageFile, {
-            cacheControl: "3600",
-            upsert: false,
-          });
-        if (error) throw error;
+          const { data: publicUrlData } = supabase.storage
+            .from("post-images")
+            .getPublicUrl(filePath);
 
-        // 公開URLを取得
-        const { data: publicUrlData } = supabase.storage
-          .from("post-images")
-          .getPublicUrl(filePath);
-
-        mediaUrl = publicUrlData.publicUrl;
+          mediaUrl = publicUrlData.publicUrl;
+        }
       }
 
       // 投稿内容をAPIに送信

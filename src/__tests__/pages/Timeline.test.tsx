@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import Timeline from "../../components/Timeline";
 import { AuthContext } from "@/context/auth";
+import { commonContext } from "@/context/context";
 import apiClient from "@/lib/apiClient";
 import userEvent from "@testing-library/user-event";
 ("@/lib/apiClient");
@@ -40,7 +41,9 @@ describe("タイムライン表示", () => {
           authLoading: false,
         }}
       >
-        <Timeline />
+        <commonContext.Provider value={{ shouldStartMocks: true }}>
+          <Timeline />
+        </commonContext.Provider>
       </AuthContext.Provider>,
     );
   });
@@ -155,7 +158,7 @@ describe("タイムライン表示", () => {
     await waitFor(() => {
       expect(apiClient.post).toHaveBeenCalledWith("/posts/post", {
         content: inputMessage,
-        mediaUrl: "",
+        mediaUrl: "blob:mocked-url",
       });
     });
 
