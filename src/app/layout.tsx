@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.scss";
 import { AuthProvider } from "../context/auth";
+import { ContextProvider } from "../context/context";
 import LayoutWithSidebar from "@/components//LayoutWithSidebar";
 import MockServiceWorkerProvider from "@/components/MockServiceWorkerProvider";
 
@@ -20,11 +21,13 @@ export default function RootLayout({
   return (
     <html lang="ja">
       <body className={inter.className}>
-        <MockServiceWorkerProvider>
-          <AuthProvider>
-            <LayoutWithSidebar>{children}</LayoutWithSidebar>
-          </AuthProvider>
-        </MockServiceWorkerProvider>
+        <ContextProvider>
+          <MockServiceWorkerProvider>
+            <AuthProvider>
+              <LayoutWithSidebar>{children}</LayoutWithSidebar>
+            </AuthProvider>
+          </MockServiceWorkerProvider>
+        </ContextProvider>
       </body>
     </html>
   );

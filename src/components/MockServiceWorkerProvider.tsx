@@ -1,5 +1,7 @@
 "use client";
 
+import { commonContext } from "@/context/context";
+import { useContext } from "react";
 import { useEffect, useState, type ReactNode } from "react";
 
 type Props = {
@@ -7,11 +9,9 @@ type Props = {
 };
 
 export default function MockServiceWorkerProvider({ children }: Props) {
+  const { shouldStartMocks } = useContext(commonContext);
   const [startupError, setStartupError] = useState<string | null>(null);
 
-  const shouldStartMocks =
-    process.env.NODE_ENV === "development" ||
-    process.env.NEXT_PUBLIC_ENABLE_MOCKS === "true";
   const [isReady, setIsReady] = useState(() => !shouldStartMocks);
 
   useEffect(() => {

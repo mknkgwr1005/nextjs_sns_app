@@ -7,7 +7,7 @@ type AuthContextTypes = {
   user: null | { id: number; username: string; email: string };
   login: (token: string) => void;
   logout: () => void;
-  authLoading: boolean; // ← 追加
+  authLoading: boolean;
 };
 
 type AuthProviderProps = {
@@ -18,7 +18,7 @@ export const AuthContext = React.createContext<AuthContextTypes>({
   user: null,
   login: () => {},
   logout: () => {},
-  authLoading: true, // ← 追加
+  authLoading: true,
 });
 
 export const useAuth = () => {
