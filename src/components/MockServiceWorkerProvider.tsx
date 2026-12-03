@@ -46,5 +46,17 @@ export default function MockServiceWorkerProvider({ children }: Props) {
   }
   if (!isReady) return null;
 
-  return children;
+  return (
+    <>
+      {shouldStartMocks && (
+        <div
+          role="status"
+          className="bg-yellow-100 px-4 py-2 text-center text-sm text-yellow-900"
+        >
+          テストモード：モックデータを表示しています。入力内容は保存されません。
+        </div>
+      )}
+      {children}
+    </>
+  );
 }
