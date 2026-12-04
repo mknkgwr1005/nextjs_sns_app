@@ -36,4 +36,8 @@
 /* globals.css */
 body {
   background-color: var(--color-background);
+
+  .text-muted {
+    color: var(--color-text-muted);
+  }
 }

@@ -56,12 +56,12 @@ const NavBar = () => {
         <Link
           href={`/profile/${user.id}`}
           aria-label="profile_image"
-          className="hidden rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 md:flex md:flex-col md:mb-4"
+          className="hidden h-[73px] w-[70px] items-center justify-center overflow-hidden rounded-full border border-gray-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 md:flex md:flex-col md:mb-4"
         >
           <ProfileIcon
             profileImageUrl={imageUrl}
             size={56}
-            className="h-14 w-14"
+            className="h-full w-full"
             dataTestid="profile-image"
           />
         </Link>
@@ -119,7 +119,7 @@ const NavBar = () => {
         </button>
         <Link
           href="/#post-composer"
-          className="flex basis-[calc(100%_-_3rem)] items-center justify-center gap-2 rounded-lg bg-[var(--color-primary)] px-3 py-2 text-sm font-semibold text-white transition-colors hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 md:basis-auto md:w-full"
+          className="flex basis-[calc(100%_-_3rem)] items-center justify-center gap-2 rounded-3xl bg-[var(--color-primary)] px-3 py-2 text-sm font-semibold text-white transition-colors hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 md:basis-auto md:w-full"
         >
           <PlusIcon aria-hidden="true" className="h-5 w-5 shrink-0" />
           <span>新規投稿</span>

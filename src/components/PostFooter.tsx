@@ -123,13 +123,15 @@ export const PostFooter = ({
             aria-label="replies"
             onClick={() => setIsModalOpen(true)}
           >
-            <div className="flex">
+            <div className="flex gap-3">
               <CommentIcon className="size-5 text-gray-500 hover:text-gray-700" />
-              <div data-testid="reply-count">{replyCount}</div>
+              <div data-testid="reply-count" className="text-muted">
+                {replyCount}
+              </div>
             </div>
           </button>
           <button id="repost" aria-label="repost" onClick={handleRepost}>
-            <div className="flex">
+            <div className="flex gap-3">
               <RepostIcon
                 dataTestid="repost-icon"
                 className={
@@ -138,11 +140,13 @@ export const PostFooter = ({
                     : "size-5 text-gray-500 hover:text-gray-700"
                 }
               />
-              <div data-testid="repost-count">{repostCount}</div>
+              <div data-testid="repost-count" className="text-muted">
+                {repostCount}
+              </div>
             </div>
           </button>
           <button id="like" aria-label="like" onClick={handleAddLike}>
-            <div className="flex">
+            <div className="flex gap-3">
               <StarSolidIcon
                 dataTestid="like-icon"
                 className={
@@ -151,7 +155,9 @@ export const PostFooter = ({
                     : "size-5 text-gray-500 hover:text-gray-700"
                 }
               />
-              <div data-testid="like-count">{likeCount}</div>
+              <div data-testid="like-count" className="text-muted">
+                {likeCount}
+              </div>
             </div>
           </button>
           {loginUserId === authorId && (
