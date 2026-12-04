@@ -22,9 +22,7 @@ export const commonContext = React.createContext<CommonContextTypes>({
 });
 
 export const ContextProvider = ({ children }: ContextProviderProps) => {
-  const shouldStartMocks =
-    process.env.NODE_ENV === "development" ||
-    process.env.NEXT_PUBLIC_ENABLE_MOCKS === "true";
+  const shouldStartMocks = process.env.NEXT_PUBLIC_ENABLE_MOCKS === "true";
 
   const testCredentials = {
     email: "testuser@example.com",
@@ -37,4 +35,3 @@ export const ContextProvider = ({ children }: ContextProviderProps) => {
     </commonContext.Provider>
   );
 };
-

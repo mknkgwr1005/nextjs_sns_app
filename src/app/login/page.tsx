@@ -53,12 +53,20 @@ function Login() {
       router.push("/");
     } catch (error: any) {
       setLoading(false);
-      const message = error.response.data.error;
-      if (message === "your email address or password is not registered") {
-        setErrorMsg("メールアドレスまたはパスワードが間違っています");
-      } else {
-        setErrorMsg("サーバーエラー：" + message);
+      let errorMessage = "サーバーエラーが発生しました";
+
+      if (error.response?.data?.error) {
+        const message = error.response.data.error;
+        if (message === "your email address or password is not registered") {
+          errorMessage = "メールアドレスまたはパスワードが間違っています";
+        } else {
+          errorMessage = "サーバーエラー：" + message;
+        }
+      } else if (error.message) {
+        errorMessage = "エラー：" + error.message;
       }
+
+      setErrorMsg(errorMessage);
     }
   };
   return (
@@ -131,12 +139,18 @@ function Login() {
                 }}
               >
                 {loading ? (
-                  <div className="flex justify-center items-center gap-2" data-testid="loading-icon">
+                  <div
+                    className="flex justify-center items-center gap-2"
+                    data-testid="loading-icon"
+                  >
                     <SpinningIcon className="size-6 animate-spin" />
                     ログイン中・・・
                   </div>
                 ) : (
-                  <div className="flex justify-center" data-testid="finished-loading">
+                  <div
+                    className="flex justify-center"
+                    data-testid="finished-loading"
+                  >
                     ログイン
                   </div>
                 )}
