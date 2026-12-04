@@ -9,8 +9,8 @@ import Home from "./Home";
 import { PostStatusesData } from "../types/PostStatusesData";
 import ImageIcon from "./icons/ImageIcon";
 import Image from "next/image";
-import { isSupabaseConfigured, supabase } from "../lib/supabaseClient";
 import { commonContext } from "@/context/context";
+import { createPost, POST_CREATED_EVENT } from "../lib/createPost";
 
 const Timeline = () => {
   const [postText, setPostText] = useState<string>("");
@@ -100,6 +100,23 @@ const Timeline = () => {
     fetchLatestPost();
   }, [authLoading, fetchLatestPost]);
 
+  useEffect(() => {
+    const handlePostCreated = (event: Event) => {
+      const createdPost = (event as CustomEvent<PostDataType>).detail;
+      if (createdPost) {
+        setLatestPosts((prevPosts) => [createdPost, ...prevPosts]);
+        setPostIds((prevPostIds) => [createdPost.post.id, ...prevPostIds]);
+      } else {
+        void fetchLatestPost();
+      }
+    };
+
+    window.addEventListener(POST_CREATED_EVENT, handlePostCreated);
+    return () => {
+      window.removeEventListener(POST_CREATED_EVENT, handlePostCreated);
+    };
+  }, [fetchLatestPost]);
+
   /**
    * 投稿機能
    * @param 投稿ボタンのイベント
@@ -112,42 +129,11 @@ const Timeline = () => {
 
   const post = async () => {
     try {
-      let mediaUrl = "";
-      if (imageFile) {
-        if (shouldStartMocks) {
-          mediaUrl = imagePreviewUrl;
-        } else {
-          if (!isSupabaseConfigured) {
-            alert(
-              "画像投稿には NEXT_PUBLIC_SUPABASE_URL と NEXT_PUBLIC_SUPABASE_ANON_KEY の設定が必要です",
-            );
-            return;
-          }
-
-          const id = crypto.randomUUID();
-          const fileExt = imageFile.name.split(".").pop();
-          const filePath = `${id}.${fileExt}`;
-
-          const { error } = await supabase.storage
-            .from("post-images")
-            .upload(filePath, imageFile, {
-              cacheControl: "3600",
-              upsert: false,
-            });
-          if (error) throw error;
-
-          const { data: publicUrlData } = supabase.storage
-            .from("post-images")
-            .getPublicUrl(filePath);
-
-          mediaUrl = publicUrlData.publicUrl;
-        }
-      }
-
-      // 投稿内容をAPIに送信
-      const newPost = await apiClient.post("/posts/post", {
+      const newPost = await createPost({
         content: postText,
-        mediaUrl: mediaUrl,
+        imageFile,
+        imagePreviewUrl,
+        shouldStartMocks,
       });
 
       setLatestPosts((prevPosts) => [newPost.data, ...prevPosts]);

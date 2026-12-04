@@ -52,11 +52,11 @@ describe("ナビゲーションバーの動作確認", () => {
     });
   });
 
-  it("新規投稿ボタンから投稿フォームへ移動できる", () => {
-    expect(screen.getByRole("link", { name: "新規投稿" })).toHaveAttribute(
-      "href",
-      "/#post-composer"
-    );
+  it("新規投稿ボタンから投稿モーダルを開ける", async () => {
+    await userEvent.click(screen.getByRole("button", { name: "新規投稿" }));
+
+    expect(screen.getByRole("dialog", { name: "新規投稿" })).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "post-content" })).toBeInTheDocument();
   });
 
   it("プロフィール画像が表示される", () => {
