@@ -5,8 +5,6 @@ import PostFooter from "./PostFooter";
 import { PostDataType } from "../types/PostDataType";
 import { PostStatusesData } from "../types/PostStatusesData";
 import ProfileIcon from "./icons/ProfileIcon";
-import MenuBarIcon from "./icons/MenuBarIcon";
-import MenuBar from "./MenuBar";
 
 type Props = {
   postData: PostDataType;
@@ -41,22 +39,13 @@ const Post = (props: Props) => {
                 size={64}
               />
             </Link>
-            <div className="w-[100%]">
-              <div className="flex justify-between">
+            <div className="ml-3 flex-1">
+              <div>
                 <h2 className="font-semibold text-md">
                   {postData.post.author.username}
                 </h2>
-                <div className="text-right">
-                  <MenuBar
-                    postId={postData.post.id}
-                    authorId={postData.post.authorId}
-                    content={postData.post.content}
-                    loginUserId={loginUserId}
-                    fetchLatestPost={fetchLatestPost}
-                  />
-                </div>
               </div>
-              <div className="text-gray-500 text-xs text-right">
+              <div className="text-gray-500 text-xs">
                 {new Date(postData.post.createdAt).toLocaleString("ja-JP")}
               </div>
             </div>
@@ -83,6 +72,8 @@ const Post = (props: Props) => {
                 fetchLatestPost={fetchLatestPost}
                 postIds={postIds}
                 postStatuses={postStatuses}
+                authorId={postData.post.authorId}
+                content={postData.post.content}
               />
             )}
           </div>

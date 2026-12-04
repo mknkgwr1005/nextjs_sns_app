@@ -179,39 +179,41 @@ const Timeline = () => {
           ) : (
             <>
               <div className="bg-white">
-                <header className="flex justify-around ">
-                  <div className="text-center">
-                    <button
-                      className={
-                        showAllUsers
-                          ? `font-bold`
-                          : "text-gray-300 hover:text-gray-600"
-                      }
-                      id="allUsers"
-                      aria-label="all-users"
-                      onClick={() => setShowAllUsers(true)}
-                    >
-                      すべて
-                    </button>
-                  </div>
-                  <div className="text-center">
-                    <button
-                      className={
-                        !showAllUsers
-                          ? `font-bold`
-                          : "text-gray-300 hover:text-gray-600"
-                      }
-                      id="following"
-                      aria-label="following-only"
-                      onClick={() => setShowAllUsers(false)}
-                    >
-                      フォロー
-                    </button>
-                  </div>
+                <header
+                  role="group"
+                  aria-label="タイムライン表示"
+                  className="flex border-b border-[var(--color-border)]"
+                >
+                  <button
+                    className={`w-1/2 border-b-2 px-4 py-3 ${
+                      !showAllUsers
+                        ? "border-[var(--color-primary)] font-semibold text-[var(--color-primary)]"
+                        : "border-transparent text-gray-500 hover:bg-[var(--color-hover)] hover:text-[var(--color-text)]"
+                    }`}
+                    id="following"
+                    aria-label="following-only"
+                    aria-pressed={!showAllUsers}
+                    onClick={() => setShowAllUsers(false)}
+                  >
+                    フォロー
+                  </button>
+                  <button
+                    className={`w-1/2 border-b-2 px-4 py-3 ${
+                      showAllUsers
+                        ? "border-[var(--color-primary)] font-semibold text-[var(--color-primary)]"
+                        : "border-transparent text-gray-500 hover:bg-[var(--color-hover)] hover:text-[var(--color-text)]"
+                    }`}
+                    id="allUsers"
+                    aria-label="all-users"
+                    aria-pressed={showAllUsers}
+                    onClick={() => setShowAllUsers(true)}
+                  >
+                    すべて
+                  </button>
                 </header>
               </div>
               <div className="bg-white shadow-md rounded p-4 mb-4">
-                <form onSubmit={handleSubmit}>
+                <form id="post-composer" onSubmit={handleSubmit}>
                   <textarea
                     className="w-full h-24 p-2 border border-gray-300 rounded resize-none focus:outline-none focus:ring-2 focus:ring-blue-400"
                     placeholder="What's on your mind?"
@@ -246,7 +248,7 @@ const Timeline = () => {
                       <button
                         type="submit"
                         aria-label="post"
-                        className="buttonPrimary"
+                        className="rounded bg-[var(--color-primary)] px-4 py-2 text-white transition-colors hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
                       >
                         投稿
                       </button>

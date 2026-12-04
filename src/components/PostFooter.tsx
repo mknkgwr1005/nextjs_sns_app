@@ -6,7 +6,8 @@ import apiClient from "../lib/apiClient";
 import StarSolidIcon from "@/components//icons/StarSolidIcon";
 import CommentIcon from "@/components//icons/CommentIcon";
 import RepostIcon from "./icons/RepostIcon";
-import type { PostStatusesData } from "../types/PostStatusesData"; // Adjust the path as needed
+import TrashIcon from "./icons/TrashIcon";
+import type { PostStatusesData } from "../types/PostStatusesData";
 
 type Props = {
   postId: number;
@@ -14,6 +15,8 @@ type Props = {
   fetchLatestPost: () => void;
   postIds: number[];
   postStatuses: PostStatusesData;
+  authorId: number;
+  content: string;
 };
 
 export const PostFooter = ({
@@ -22,6 +25,8 @@ export const PostFooter = ({
   fetchLatestPost,
   postIds,
   postStatuses,
+  authorId,
+  content,
 }: Props) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isLiked, setIsLiked] = useState(false);
@@ -29,6 +34,22 @@ export const PostFooter = ({
   const [likeCount, setLikeCount] = useState(0);
   const [replyCount, setReplyCount] = useState(0);
   const [repostCount, setRepostCount] = useState(0);
+
+  const handleDelete = async () => {
+    try {
+      await apiClient.delete("/posts/delete_post", {
+        params: {
+          postId: postId,
+          authorId: authorId,
+          content: content,
+        },
+      });
+      fetchLatestPost();
+      window.alert("ポストを削除しました");
+    } catch (error) {
+      window.alert(error);
+    }
+  };
 
   useEffect(() => {
     if (!postStatuses.statuses || !postStatuses.likes || !postStatuses.reposts)
@@ -58,7 +79,7 @@ export const PostFooter = ({
         setLikeCount(likesCount);
         setReplyCount(repliesCount);
         setRepostCount(repostsCount);
-      }
+      },
     );
   }, [postId, postStatuses]);
 
@@ -96,7 +117,7 @@ export const PostFooter = ({
   return (
     <>
       <div>
-        <footer className="flex justify-around">
+        <footer className="flex justify-around gap-8">
           <button
             id="replies"
             aria-label="replies"
@@ -133,6 +154,18 @@ export const PostFooter = ({
               <div data-testid="like-count">{likeCount}</div>
             </div>
           </button>
+          {loginUserId === authorId && (
+            <button
+              id="delete"
+              aria-label="delete"
+              onClick={handleDelete}
+              className="text-red-500 hover:text-red-700 transition-colors"
+            >
+              <div className="flex">
+                <TrashIcon className="size-5" />
+              </div>
+            </button>
+          )}
         </footer>
       </div>
       <CommentModal

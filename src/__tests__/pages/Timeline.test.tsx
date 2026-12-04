@@ -1,4 +1,10 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import Timeline from "../../components/Timeline";
 import { AuthContext } from "@/context/auth";
 import { commonContext } from "@/context/context";
@@ -63,6 +69,28 @@ describe("タイムライン表示", () => {
       screen.getByRole("button", { name: /following-only/i }),
     ).toBeInTheDocument();
     expect(screen.getByText("投稿")).toBeInTheDocument();
+  });
+
+  it("フォローを左に表示し、選択タブを切り替える", async () => {
+    const tabs = screen.getByRole("group", { name: "タイムライン表示" });
+    const followingTab = within(tabs).getByRole("button", {
+      name: /following-only/i,
+    });
+    const allUsersTab = within(tabs).getByRole("button", {
+      name: /all-users/i,
+    });
+
+    expect(Array.from(tabs.querySelectorAll("button"))).toEqual([
+      followingTab,
+      allUsersTab,
+    ]);
+    expect(followingTab).toHaveAttribute("aria-pressed", "false");
+    expect(allUsersTab).toHaveAttribute("aria-pressed", "true");
+
+    await userEvent.click(followingTab);
+
+    expect(followingTab).toHaveAttribute("aria-pressed", "true");
+    expect(allUsersTab).toHaveAttribute("aria-pressed", "false");
   });
 
   it("ポストが表示されるか", async () => {

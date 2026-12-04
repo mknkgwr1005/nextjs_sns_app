@@ -52,6 +52,13 @@ describe("ナビゲーションバーの動作確認", () => {
     });
   });
 
+  it("新規投稿ボタンから投稿フォームへ移動できる", () => {
+    expect(screen.getByRole("link", { name: "新規投稿" })).toHaveAttribute(
+      "href",
+      "/#post-composer"
+    );
+  });
+
   it("プロフィール画像が表示される", () => {
     waitFor(() => {
       render(

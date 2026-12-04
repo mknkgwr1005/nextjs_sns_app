@@ -37,7 +37,7 @@ export const CommentModal = ({
   }, [isOpen, parentId]);
 
   const handleSubmit = async (
-    e: React.MouseEvent<HTMLButtonElement, MouseEvent>
+    e: React.MouseEvent<HTMLButtonElement, MouseEvent>,
   ) => {
     e.preventDefault();
     try {
@@ -56,8 +56,8 @@ export const CommentModal = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
-      <div className="bg-white p-1 rounded shadow-lg w-96">
-        <div className="text-right">
+      <div className="bg-white rounded shadow-lg md:w-[650px] w-11/12 max-h-[90vh] overflow-y-auto">
+        <div className="sticky top-0 bg-white text-right border-b">
           <button
             aria-label="close-button"
             onClick={onClose}
@@ -67,7 +67,7 @@ export const CommentModal = ({
           </button>
         </div>
 
-        <main className="container mx-auto">
+        <main className="p-6">
           {parentPost && (
             <Post
               postData={{
@@ -87,22 +87,24 @@ export const CommentModal = ({
             <form>
               <textarea
                 aria-label="reply-content"
-                className="w-full h-24 p-2 border border-gray-300 rounded resize-none focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="w-full h-24 p-2 border border-gray-300 rounded resize-none focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
                 placeholder="What's on your mind?"
                 value={postText}
                 onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => {
                   setPostText(e.target.value);
                 }}
               ></textarea>
+            </form>
+            <div className="flex justify-end w-full">
               <button
                 aria-label="post-reply"
                 type="submit"
-                className="buttonPrimary"
+                className="bg-[var(--color-primary)] text-white px-4 py-2 rounded hover:opacity-80 transition"
                 onClick={handleSubmit}
               >
                 リプライ
               </button>
-            </form>
+            </div>
           </div>
         </main>
       </div>

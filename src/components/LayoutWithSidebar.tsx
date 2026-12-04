@@ -14,7 +14,7 @@ const LayoutWithSidebar = ({ children }: { children: React.ReactNode }) => {
     <div className="min-h-screen w-full ">
       <div className="mx-auto flex min-h-screen w-full max-w-[850px] flex-col md:flex-row">
         <NavBar />
-        <main className="w-full min-w-0 flex-1 pb-[calc(4rem_+_env(safe-area-inset-bottom))] md:w-auto md:pb-0">
+        <main className="w-full min-w-0 flex-1 pb-[calc(9rem_+_env(safe-area-inset-bottom))] md:w-auto md:pb-0">
           {children}
         </main>
       </div>

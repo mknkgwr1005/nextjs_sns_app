@@ -17,6 +17,8 @@ describe("ポストのフッターのボタン表示確認", () => {
         fetchLatestPost={() => {}}
         postIds={[]}
         postStatuses={{ statuses: [], likes: [], reposts: [] }}
+        authorId={2}
+        content="test"
       />
     );
   });
@@ -41,6 +43,8 @@ describe("ボタンの動作確認", () => {
         fetchLatestPost={() => {}}
         postIds={[]}
         postStatuses={{ statuses: [], likes: [], reposts: [] }}
+        authorId={2}
+        content="test"
       />
     );
   });
@@ -170,6 +174,8 @@ describe("リプライボタンの動作確認", () => {
         fetchLatestPost={() => {}}
         postIds={[]}
         postStatuses={{ statuses: [], likes: [], reposts: [] }}
+        authorId={2}
+        content="test"
       />
     );
   });
