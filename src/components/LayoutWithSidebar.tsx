@@ -1,44 +1,23 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React from "react";
 import NavBar from "@/components/NavBar";
 import { useAuth } from "../context/auth";
-import MenuBarIcon from "./icons/MenuBarIcon";
 
 const LayoutWithSidebar = ({ children }: { children: React.ReactNode }) => {
   const { user } = useAuth();
-  const [isMobile, setIsMobile] = useState(false);
-
-  const changeBarClass = () => {
-    if (isMobile) {
-      return "flex flex-col min-w-screen bg-sky-300 w-[100%]";
-    } else {
-      return "flex min-h-screen bg-sky-300";
-    }
-  };
-
-  const changeSize = () => {
-    if (isMobile) {
-      return "w-[100%]";
-    } else {
-      return "w-64";
-    }
-  };
-
-  // 初期レンダリング後に画面幅を取得する
-  useEffect(() => {
-    setIsMobile(window.innerWidth < 480); // モバイルのサイズの基準を480px以下に設定
-  }, []); // 一度だけ実行するために空の依存配列
 
   if (!user) {
     return <>{children}</>;
   }
 
   return (
-    <div className={changeBarClass()}>
-      <aside className={changeSize()}>
-        <NavBar isMobile={isMobile} />
-      </aside>
-      <main className="flex-1 grow-1">{children}</main>
+    <div className="min-h-screen w-full ">
+      <div className="mx-auto flex min-h-screen w-full max-w-[850px] flex-col md:flex-row">
+        <NavBar />
+        <main className="w-full min-w-0 flex-1 pb-[calc(4rem_+_env(safe-area-inset-bottom))] md:w-auto md:pb-0">
+          {children}
+        </main>
+      </div>
     </div>
   );
 };

@@ -168,7 +168,7 @@ const Timeline = () => {
 
   return (
     <div data-testid="timeline">
-      <div className="min-h-screen bg-sky-300">
+      <div className="min-h-screen ">
         <main className="container mx-auto py-4 ">
           {authLoading ? (
             <Loader />

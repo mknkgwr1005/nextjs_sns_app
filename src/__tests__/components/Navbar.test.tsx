@@ -26,11 +26,6 @@ describe("ナビゲーションバーの動作確認", () => {
     render(<NavBar />);
   });
   it("logout ボタンが表示される", () => {
-    // ボタンが 1 個あるか確認
-    const buttons = screen.getAllByRole("button");
-    expect(buttons).toHaveLength(1);
-
-    // aria-label="logout" が付いたボタンを確認
     expect(screen.getByRole("button", { name: /logout/i })).toBeInTheDocument();
   });
 
@@ -39,6 +34,22 @@ describe("ナビゲーションバーの動作確認", () => {
     await userEvent.click(logoutButton);
 
     expect(mockLogout).toHaveBeenCalledTimes(1);
+  });
+
+  it("ホームとプロフィールへ遷移するリンクが表示される", () => {
+    expect(screen.getByRole("link", { name: "ホーム" })).toHaveAttribute(
+      "href",
+      "/"
+    );
+    expect(
+      screen.getByRole("link", { name: "プロフィール" })
+    ).toHaveAttribute("href", "/profile/1");
+  });
+
+  it("未実装の検索・通知・リプライ・設定項目は無効になっている", () => {
+    ["検索", "通知", "リプライ", "設定"].forEach((label) => {
+      expect(screen.getByRole("button", { name: label })).toBeDisabled();
+    });
   });
 
   it("プロフィール画像が表示される", () => {

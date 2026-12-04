@@ -2,21 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
-//レスポンシブ対応
+:root {
+  --color-primary: #3d634d;
+  --color-secondary: #87a878;
+  --color-accent: #c49a6c;
 
-@media screen and (max-width: 959px) {
-  /* 959px以下に適用されるCSS（タブレット用） */
-  main {
-    max-width: fit-content;
-  }
-}
-@media screen and (max-width: 480px) {
-  /* 480px以下に適用されるCSS（スマホ用） */
-  main {
-    max-width: fit-content;
-  }
-}
+  --color-background: #faf9f5;
+  --color-surface: #ffffff;
+  --color-hover: #e9ede3;
 
+  --color-text: #28352c;
+  --color-text-muted: #657367;
+  --color-border: #dde3d9;
+
+  --color-like: #b94b56;
+}
 /* styles/components.module.css */
 .buttonPrimary {
   @apply bg-blue-500 text-white rounded px-4 py-2 hover:bg-blue-600;
@@ -43,5 +43,5 @@
 
 /* globals.css */
 body {
-  background-color: oklch(82.8% 0.111 230.318);
+  background-color: var(--color-background);
 }
