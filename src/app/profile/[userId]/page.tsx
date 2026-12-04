@@ -2,14 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Cookies from "js-cookie";
+import { useParams } from "next/navigation";
 import apiClient from "@/lib/apiClient";
 import { UserProfileContent } from "@/components/UserProfileContent";
-
-type Props = {
-  params: {
-    userId: string;
-  };
-};
 
 type ProfileData = {
   userId: number;
@@ -29,7 +24,8 @@ type ProfilePostData = {
   };
 };
 
-export default function UserProfilePage({ params }: Props) {
+export default function UserProfilePage() {
+  const { userId } = useParams<{ userId: string }>();
   const [profile, setProfile] = useState<ProfileData | null>(null);
   const [posts, setPosts] = useState<ProfilePostData[]>([]);
   const [token, setToken] = useState<string>();
@@ -43,8 +39,8 @@ export default function UserProfilePage({ params }: Props) {
     );
 
     Promise.all([
-      apiClient.get<ProfileData>(`/users/profile/${params.userId}`),
-      apiClient.get<ProfilePostData[]>(`/posts/${params.userId}`),
+      apiClient.get<ProfileData>(`/users/profile/${userId}`),
+      apiClient.get<ProfilePostData[]>(`/posts/${userId}`),
     ])
       .then(([profileResponse, postsResponse]) => {
         if (!isMounted) return;
@@ -62,7 +58,7 @@ export default function UserProfilePage({ params }: Props) {
     return () => {
       isMounted = false;
     };
-  }, [params.userId]);
+  }, [userId]);
 
   if (isLoading) {
     return <div className="text-center mt-10">読み込み中...</div>;

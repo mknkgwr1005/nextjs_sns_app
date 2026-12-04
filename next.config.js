@@ -8,8 +8,11 @@ const nextConfig = {
         protocol: "https",
         hostname: "via.placeholder.com", // ここに外部ドメインを追加
       },
+      {
+        protocol: "https",
+        hostname: "cnamzbamcnofbmmuyozh.supabase.co",
+      },
     ],
-    domains: ["cnamzbamcnofbmmuyozh.supabase.co"],
   },
   webpack: (config, { isServer }) => {
     if (isServer) {

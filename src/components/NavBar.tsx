@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useAuth } from "../context/auth";
 import apiClient from "../lib/apiClient";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import ProfileIcon from "./icons/ProfileIcon";
 import SearchIcon from "./icons/SearchIcon";
 import NotificationIcon from "./icons/NotificationIcon";
@@ -23,7 +23,7 @@ const NavBar = () => {
   const unavailableItemClassName =
     "flex min-w-0 flex-1 cursor-not-allowed flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-center text-[10px] font-medium leading-tight text-gray-400 md:flex-none md:flex-row md:justify-start md:gap-3 md:px-3 md:py-3 md:text-left md:text-base";
 
-  const getProfileInfo = async () => {
+  const getProfileInfo = useCallback(async () => {
     if (!user) return;
     try {
       const res = await apiClient.get(`/users/profile/${user.id}`);
@@ -31,11 +31,11 @@ const NavBar = () => {
     } catch (error) {
       console.error("プロフィール画像の取得に失敗しました", error);
     }
-  };
+  }, [user]);
 
   useEffect(() => {
     getProfileInfo();
-  }, [user]);
+  }, [getProfileInfo]);
 
   if (!user) return null;
 

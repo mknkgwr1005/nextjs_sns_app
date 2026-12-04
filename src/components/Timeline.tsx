@@ -1,12 +1,11 @@
 "use client";
-import { useEffect, useState, useContext } from "react";
+import { useCallback, useContext, useEffect, useState } from "react";
 import apiClient from "../lib/apiClient";
 import Post from "./Post";
 import { useAuth } from "../context/auth";
 import { PostDataType } from "../types/PostDataType";
 import Loader from "./Loader";
 import Home from "./Home";
-import { useCallback } from "react";
 import { PostStatusesData } from "../types/PostStatusesData";
 import ImageIcon from "./icons/ImageIcon";
 import Image from "next/image";
@@ -32,7 +31,7 @@ const Timeline = () => {
   /**
    * ポストの取得
    */
-  const fetchLatestPost = async () => {
+  const fetchLatestPost = useCallback(async () => {
     setLoading(true);
     try {
       if (!user) {
@@ -60,7 +59,7 @@ const Timeline = () => {
     } catch (error) {
       window.alert("ログインしてください");
     }
-  };
+  }, [showAllUsers, postLength, user]);
 
   /**
    * ポストのいいね、リプライ、リポスト数の表示
@@ -94,12 +93,12 @@ const Timeline = () => {
       // すべてそろったときだけ実行
       fetchPostStatus();
     }
-  }, [user, latestPosts]);
+  }, [user, latestPosts, postIds.length, fetchPostStatus]);
 
   useEffect(() => {
     if (authLoading) return;
     fetchLatestPost();
-  }, [showAllUsers, user, authLoading]);
+  }, [authLoading, fetchLatestPost]);
 
   /**
    * 投稿機能

@@ -23,7 +23,7 @@ function Login() {
       setEmail(testCredentials.email);
       setPassword(testCredentials.password);
     }
-  }, []);
+  }, [shouldStartMocks, testCredentials.email, testCredentials.password]);
 
   const handleSubmit = async (e: any) => {
     e.preventDefault();
