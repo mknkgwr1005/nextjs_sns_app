@@ -17,13 +17,164 @@
 
   --color-like: #b94b56;
 }
-/* styles/components.module.css */
+.buttonBase {
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease,
+    filter 150ms ease,
+    opacity 150ms ease;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
 .buttonPrimary {
-  @apply bg-blue-500 text-white rounded px-4 py-2 hover:bg-blue-600;
+  border-radius: 9999px;
+  background-color: var(--color-primary);
+  padding: 0.5rem 1rem;
+  color: white;
+  font-weight: 600;
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.1);
+  }
 }
 
 .buttonSecondary {
-  @apply bg-neutral-100 text-black rounded px-4 py-2 hover:bg-sky-100;
+  border-radius: 9999px;
+  padding: 0.5rem 1rem;
+  color: var(--color-text-muted);
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-hover);
+    color: var(--color-text);
+  }
+}
+
+.buttonSecondaryInverse {
+  border: 2px solid white;
+  border-radius: 0.375rem;
+  background-color: white;
+  padding: 0.75rem 1.5rem;
+  color: var(--color-primary);
+  font-weight: 600;
+
+  &:hover:not(:disabled) {
+    background-color: transparent;
+    color: white;
+  }
+
+  &:focus-visible {
+    outline-color: white;
+  }
+}
+
+.buttonLarge {
+  padding: 0.75rem 1.5rem;
+}
+
+.buttonTab {
+  border-bottom-width: 2px;
+  padding: 0.75rem 1rem;
+}
+
+.buttonTabActive {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.buttonTabInactive {
+  border-color: transparent;
+  color: var(--color-text-muted);
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-hover);
+    color: var(--color-text);
+  }
+}
+
+.buttonNav {
+  border-radius: 0.5rem;
+  color: #374151;
+  font-weight: 500;
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-hover);
+    color: #111827;
+  }
+}
+
+.buttonNavDisabled {
+  cursor: not-allowed;
+  border-radius: 0.5rem;
+  color: #9ca3af;
+}
+
+.buttonLogout {
+  border-radius: 0.5rem;
+  color: #4b5563;
+
+  &:hover:not(:disabled) {
+    background-color: #fef2f2;
+    color: #dc2626;
+  }
+
+  &:focus-visible {
+    outline-color: #dc2626;
+  }
+}
+
+.buttonDangerIcon {
+  color: #ef4444;
+
+  &:hover:not(:disabled) {
+    color: #b91c1c;
+  }
+}
+
+.buttonText {
+  color: var(--color-primary);
+
+  &:hover:not(:disabled) {
+    text-decoration: underline;
+  }
+}
+
+.buttonFollow {
+  border-radius: 9999px;
+  background-color: var(--color-primary);
+  padding: 0.375rem 1rem;
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 600;
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.1);
+  }
+}
+
+.buttonFollowing {
+  border: 1px solid var(--color-border);
+  border-radius: 9999px;
+  background-color: var(--color-surface);
+  padding: 0.375rem 1rem;
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+
+  &:hover:not(:disabled) {
+    border-color: #ef4444;
+    color: #ef4444;
+  }
 }
 
 /* landingPageクラスにアニメーションを適用 */

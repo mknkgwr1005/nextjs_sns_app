@@ -61,7 +61,7 @@ export default function FollowButtons({ isFollowing, profileUserId }: Props) {
         <button
           type="button"
           onClick={() => handleUnfollow(profileUserId)}
-          className="group relative px-4 py-1.5 border border-gray-300 text-gray-800 text-sm font-semibold rounded-full bg-white hover:border-red-500 hover:text-red-500 transition-colors duration-200"
+          className="buttonBase buttonFollowing group relative"
         >
           <span className="group-hover:hidden">フォロー中</span>
           <span className="hidden group-hover:inline">フォロー解除</span>
@@ -70,7 +70,7 @@ export default function FollowButtons({ isFollowing, profileUserId }: Props) {
         <button
           type="button"
           onClick={() => handleFollow(profileUserId)}
-          className="px-4 py-1.5 text-sm font-semibold rounded-full bg-blue-500 text-white hover:bg-blue-600 transition-colors duration-200"
+          className="buttonBase buttonFollow"
         >
           フォローする
         </button>

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import apiClient from "../lib/apiClient";
+import apiClient from "../../lib/apiClient";
 import { useRouter } from "next/navigation";
 
 type Props = {
@@ -28,7 +28,7 @@ export default function EditProfileModal({
   const router = useRouter();
   const [username, setUsername] = useState(currentUsername);
   const [profileImageUrl, setProfileImageUrl] = useState(
-    currentProfileImageUrl
+    currentProfileImageUrl,
   );
   const [bio, setBio] = useState(currentBio);
 
@@ -116,7 +116,7 @@ export default function EditProfileModal({
           <button
             aria-label="cancel"
             onClick={onClose}
-            className="px-4 py-2 bg-gray-200 text-gray-800 rounded"
+            className="buttonBase buttonSecondary"
           >
             キャンセル
           </button>
@@ -127,7 +127,7 @@ export default function EditProfileModal({
               updateProfile();
               onClose();
             }}
-            className="px-4 py-2 bg-blue-500 text-white rounded"
+            className="buttonBase buttonPrimary"
           >
             保存
           </button>

@@ -1,4 +1,4 @@
-import EditProfileModal from "@/components/EditProfileModal";
+import EditProfileModal from "@/components/Modals/EditProfileModal";
 import FollowStatusInfo from "@/components/FollowStatusInfo";
 import apiClient from "@/lib/apiClient";
 import { render, screen, waitFor } from "@testing-library/react";
@@ -86,10 +86,10 @@ describe("プロフィールが表示されるか", () => {
 
   it("プロフィール項目が表示されているか", () => {
     expect(
-      screen.getByRole("textbox", { name: /user-name/i })
+      screen.getByRole("textbox", { name: /user-name/i }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("textbox", { name: /profile-bio/i })
+      screen.getByRole("textbox", { name: /profile-bio/i }),
     ).toBeInTheDocument();
     const profileImage = screen.getByRole("img", { name: /profile-image/i });
     expect(profileImage).toBeInTheDocument();
@@ -111,7 +111,7 @@ describe("プロフィール編集が実行できるか", () => {
   const callEditApi = async (
     newImageUrl?: string | undefined,
     newBio?: string | undefined,
-    newUsername?: string | undefined
+    newUsername?: string | undefined,
   ) => {
     const savebutton = screen.getByRole("button", { name: /save/i });
     await userEvent.click(savebutton);
@@ -166,13 +166,13 @@ describe("プロフィール編集が実行できるか", () => {
     // ✅ モーダルが閉じたことを確認
     await waitFor(() => {
       expect(
-        screen.queryByRole("button", { name: /save/i })
+        screen.queryByRole("button", { name: /save/i }),
       ).not.toBeInTheDocument();
     });
 
     await waitFor(() => {
       expect(
-        screen.getByText("プロフィールを編集しました")
+        screen.getByText("プロフィールを編集しました"),
       ).toBeInTheDocument();
     });
   });
@@ -186,7 +186,7 @@ describe("プロフィール編集が実行できるか", () => {
     // ✅ モーダルが閉じたことを確認
     await waitFor(() => {
       expect(
-        screen.queryByRole("button", { name: /save/i })
+        screen.queryByRole("button", { name: /save/i }),
       ).not.toBeInTheDocument();
     });
 

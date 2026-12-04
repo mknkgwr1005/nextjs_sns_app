@@ -21,7 +21,11 @@ const MenuBar = ({
   const [isOpen, setIsOpen] = useState(false);
   return (
     <div>
-      <button type="button" onClick={() => setIsOpen(true)}>
+      <button
+        type="button"
+        className="buttonBase"
+        onClick={() => setIsOpen(true)}
+      >
         <MenuBarIcon className="size-6" />
       </button>
       <PostMenuModal

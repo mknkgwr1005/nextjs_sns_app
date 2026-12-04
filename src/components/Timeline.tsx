@@ -191,10 +191,10 @@ const Timeline = () => {
                   className="flex border-b border-[var(--color-border)]"
                 >
                   <button
-                    className={`w-1/2 border-b-2 px-4 py-3 ${
+                    className={`buttonBase buttonTab w-1/2 ${
                       !showAllUsers
-                        ? "border-[var(--color-primary)] font-semibold text-[var(--color-primary)]"
-                        : "border-transparent text-gray-500 hover:bg-[var(--color-hover)] hover:text-[var(--color-text)]"
+                        ? "buttonTabActive"
+                        : "buttonTabInactive"
                     }`}
                     id="following"
                     aria-label="following-only"
@@ -204,10 +204,10 @@ const Timeline = () => {
                     フォロー
                   </button>
                   <button
-                    className={`w-1/2 border-b-2 px-4 py-3 ${
+                    className={`buttonBase buttonTab w-1/2 ${
                       showAllUsers
-                        ? "border-[var(--color-primary)] font-semibold text-[var(--color-primary)]"
-                        : "border-transparent text-gray-500 hover:bg-[var(--color-hover)] hover:text-[var(--color-text)]"
+                        ? "buttonTabActive"
+                        : "buttonTabInactive"
                     }`}
                     id="allUsers"
                     aria-label="all-users"
@@ -254,7 +254,7 @@ const Timeline = () => {
                       <button
                         type="submit"
                         aria-label="post"
-                        className="rounded bg-[var(--color-primary)] px-4 py-2 text-white transition-colors hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                        className="buttonBase buttonPrimary"
                       >
                         投稿
                       </button>

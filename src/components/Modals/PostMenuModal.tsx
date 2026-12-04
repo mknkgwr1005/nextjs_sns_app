@@ -50,7 +50,7 @@ const PostMenuModal = ({
           <button
             aria-label="close-button"
             onClick={onClose}
-            className="text-right px-4 py-2 bg-gray-200 text-gray-800 rounded"
+            className="buttonBase buttonSecondary"
           >
             ×
           </button>

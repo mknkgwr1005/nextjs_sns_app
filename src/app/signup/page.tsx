@@ -127,7 +127,7 @@ const Signup = () => {
                 aria-label="signup"
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-md bg-[var(--color-primary)] px-4 py-2 font-semibold text-white transition-colors hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+                className="buttonBase buttonPrimary w-full"
                 onClick={(e) => {
                   submit(e);
                 }}
@@ -148,7 +148,7 @@ const Signup = () => {
       <div className="flex justify-center m-[10px]">
         <button
           aria-label="go-back"
-          className="rounded-md border border-transparent bg-[var(--color-primary)] px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:ring-offset-2"
+          className="buttonBase buttonPrimary text-sm"
           onClick={() => router.push("/")}
         >
           戻る

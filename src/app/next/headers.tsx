@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import EditProfileModal from "../../components/EditProfileModal";
+import EditProfileModal from "../../components/Modals/EditProfileModal";
 import Image from "next/image";
 import { useAuth } from "@/context/auth";
 import { profile } from "console";
@@ -56,7 +56,7 @@ export default function ProfileHeader({
             <button
               data-testid="edit-profile"
               onClick={() => setIsModalOpen(true)}
-              className="text-blue-500 hover:underline"
+              className="buttonBase buttonText"
               aria-label="edit-profile"
             >
               プロフィール編集

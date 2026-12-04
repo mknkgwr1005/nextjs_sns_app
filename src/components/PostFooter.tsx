@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { useEffect, useState } from "react";
-import CommentModal from "./CommentModal";
+import CommentModal from "./Modals/CommentModal";
 import apiClient from "../lib/apiClient";
 import StarSolidIcon from "@/components//icons/StarSolidIcon";
 import CommentIcon from "@/components//icons/CommentIcon";
@@ -121,6 +121,7 @@ export const PostFooter = ({
           <button
             id="replies"
             aria-label="replies"
+            className="buttonBase"
             onClick={() => setIsModalOpen(true)}
           >
             <div className="flex gap-3">
@@ -130,7 +131,12 @@ export const PostFooter = ({
               </div>
             </div>
           </button>
-          <button id="repost" aria-label="repost" onClick={handleRepost}>
+          <button
+            id="repost"
+            aria-label="repost"
+            className="buttonBase"
+            onClick={handleRepost}
+          >
             <div className="flex gap-3">
               <RepostIcon
                 dataTestid="repost-icon"
@@ -145,7 +151,12 @@ export const PostFooter = ({
               </div>
             </div>
           </button>
-          <button id="like" aria-label="like" onClick={handleAddLike}>
+          <button
+            id="like"
+            aria-label="like"
+            className="buttonBase"
+            onClick={handleAddLike}
+          >
             <div className="flex gap-3">
               <StarSolidIcon
                 dataTestid="like-icon"
@@ -165,7 +176,7 @@ export const PostFooter = ({
               id="delete"
               aria-label="delete"
               onClick={handleDelete}
-              className="text-red-500 hover:text-red-700 transition-colors"
+              className="buttonBase buttonDangerIcon"
             >
               <div className="flex">
                 <TrashIcon className="size-5" />

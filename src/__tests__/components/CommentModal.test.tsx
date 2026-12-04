@@ -1,7 +1,7 @@
 // ✅ コメントが追加されるか（即時反映）テスト
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import CommentModal from "@/components/CommentModal";
+import CommentModal from "@/components/Modals/CommentModal";
 import apiClient from "@/lib/apiClient";
 import { useState } from "react";
 
@@ -54,7 +54,7 @@ describe("CommentModal", () => {
 
     await waitFor(() => {
       expect(
-        screen.queryByRole("textbox", { name: /reply-content/i })
+        screen.queryByRole("textbox", { name: /reply-content/i }),
       ).not.toBeInTheDocument();
     });
   });

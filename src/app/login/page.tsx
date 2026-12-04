@@ -133,7 +133,7 @@ function Login() {
               <button
                 type="submit"
                 aria-label="login"
-                className="w-full bg-[var(--color-primary)] text-white py-2 px-4 rounded-md font-semibold transition-colors hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-primary)]"
+                className="buttonBase buttonPrimary w-full"
                 onClick={(e) => {
                   handleSubmit(e);
                 }}
@@ -162,7 +162,7 @@ function Login() {
       <div className="flex justify-center m-[10px]">
         <button
           aria-label="go-back"
-          className="py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-[var(--color-primary)] hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-primary)] transition-colors"
+          className="buttonBase buttonPrimary text-sm"
           onClick={() => router.push("/")}
         >
           戻る

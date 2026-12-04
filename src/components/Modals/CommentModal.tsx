@@ -1,9 +1,9 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import apiClient from "../lib/apiClient";
-import { Post as PostType } from "../types/Post";
-import Post from "./Post";
-import type { PostStatusesData } from "../types/PostStatusesData"; // Adjust the path as needed
+import apiClient from "../../lib/apiClient";
+import { Post as PostType } from "../../types/Post";
+import Post from "../Post";
+import type { PostStatusesData } from "../../types/PostStatusesData"; // Adjust the path as needed
 
 type Props = {
   isOpen: boolean;
@@ -61,7 +61,7 @@ export const CommentModal = ({
           <button
             aria-label="close-button"
             onClick={onClose}
-            className="text-right px-4 py-2 bg-gray-200 text-gray-800 rounded"
+            className="buttonBase buttonSecondary"
           >
             ×
           </button>
@@ -99,7 +99,7 @@ export const CommentModal = ({
               <button
                 aria-label="post-reply"
                 type="submit"
-                className="bg-[var(--color-primary)] text-white px-4 py-2 rounded hover:opacity-80 transition"
+                className="buttonBase buttonPrimary"
                 onClick={handleSubmit}
               >
                 リプライ

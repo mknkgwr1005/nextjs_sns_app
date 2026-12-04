@@ -19,7 +19,7 @@ const Home = () => {
             <button
               type="button"
               aria-label="signup"
-              className="bg-[var(--color-primary)] text-white px-6 py-3 rounded-md font-semibold transition-colors hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-primary)]"
+              className="buttonBase buttonPrimary buttonLarge"
               onClick={() => router.push("/signup")}
             >
               新規登録はこちら
@@ -29,7 +29,7 @@ const Home = () => {
             <button
               type="button"
               aria-label="login"
-              className="bg-white text-[var(--color-primary)] px-6 py-3 rounded-md font-semibold border-2 border-white transition-colors hover:bg-transparent hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-white"
+              className="buttonBase buttonSecondaryInverse"
               onClick={() => router.push("/login")}
             >
               すでにユーザーの方はこちら

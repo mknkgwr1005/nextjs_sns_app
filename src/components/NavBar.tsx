@@ -19,9 +19,9 @@ const NavBar = () => {
   const { user, logout } = useAuth();
   const [imageUrl, setImageUrl] = useState("");
   const navItemClassName =
-    "flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-center text-[10px] font-medium leading-tight text-gray-700 transition-colors hover:bg-[var(--color-hover)] hover:text-gray-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700 md:flex-none md:flex-row md:justify-start md:gap-3 md:px-3 md:py-3 md:text-left md:text-base";
+    "buttonBase buttonNav flex min-w-0 flex-1 flex-col items-center justify-center gap-1 px-1 py-2 text-center text-[10px] leading-tight md:flex-none md:flex-row md:justify-start md:gap-3 md:px-3 md:py-3 md:text-left md:text-base";
   const unavailableItemClassName =
-    "flex min-w-0 flex-1 cursor-not-allowed flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-center text-[10px] font-medium leading-tight text-gray-400 md:flex-none md:flex-row md:justify-start md:gap-3 md:px-3 md:py-3 md:text-left md:text-base";
+    "buttonBase buttonNavDisabled flex min-w-0 flex-1 flex-col items-center justify-center gap-1 px-1 py-2 text-center text-[10px] font-medium leading-tight md:flex-none md:flex-row md:justify-start md:gap-3 md:px-3 md:py-3 md:text-left md:text-base";
 
   const getProfileInfo = useCallback(async () => {
     if (!user) return;
@@ -119,7 +119,7 @@ const NavBar = () => {
         </button>
         <Link
           href="/#post-composer"
-          className="flex basis-[calc(100%_-_3rem)] items-center justify-center gap-2 rounded-3xl bg-[var(--color-primary)] px-3 py-2 text-sm font-semibold text-white transition-colors hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 md:basis-auto md:w-full"
+          className="buttonBase buttonPrimary flex items-center justify-center gap-2 text-sm md:basis-auto md:w-full"
         >
           <PlusIcon aria-hidden="true" className="h-5 w-5 shrink-0" />
           <span>新規投稿</span>
@@ -128,7 +128,7 @@ const NavBar = () => {
           type="button"
           aria-label="logout"
           onClick={logout}
-          className="flex basis-12 items-center justify-center rounded-lg px-1 py-2 text-gray-600 transition-colors hover:bg-red-50 hover:text-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-600 md:mt-auto md:w-full md:basis-auto md:justify-start md:gap-2 md:px-3 md:py-3 md:text-base"
+          className="buttonBase buttonLogout flex basis-12 items-center justify-center px-1 py-2 md:mt-auto md:w-full md:basis-auto md:justify-start md:gap-2 md:px-3 md:py-3 md:text-base"
         >
           <ArrowRightOnRectangleIcon
             aria-hidden="true"
