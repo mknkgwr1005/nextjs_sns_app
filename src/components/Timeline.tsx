@@ -169,15 +169,15 @@ const Timeline = () => {
   return (
     <div data-testid="timeline">
       <div className="min-h-screen ">
-        <main className="container mx-auto py-4 ">
-          {authLoading ? (
-            <Loader />
-          ) : !user ? (
-            <Home />
-          ) : loading ? (
-            <Loader />
-          ) : (
-            <>
+        {authLoading ? (
+          <Loader />
+        ) : !user ? (
+          <Home />
+        ) : loading ? (
+          <Loader />
+        ) : (
+          <>
+            <main className="container mx-auto py-4 ">
               <div className="bg-white">
                 <header
                   role="group"
@@ -272,9 +272,9 @@ const Timeline = () => {
                   <div>投稿がありません</div>
                 </div>
               )}
-            </>
-          )}
-        </main>
+            </main>
+          </>
+        )}
       </div>
     </div>
   );

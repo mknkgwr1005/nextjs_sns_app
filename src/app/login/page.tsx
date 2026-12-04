@@ -14,17 +14,16 @@ function Login() {
   const [loading, setLoading] = useState(false);
 
   const { login } = useAuth();
-  const { testCredentials } = useContext(commonContext);
+  const { testCredentials, shouldStartMocks } = useContext(commonContext);
   const router = useRouter();
 
   useEffect(() => {
-    // 開発者モード時にテストアカウントを自動入力
-    if (process.env.NODE_ENV === "development") {
+    // モックを使用する場合はテストアカウントを自動入力
+    if (shouldStartMocks) {
       setEmail(testCredentials.email);
       setPassword(testCredentials.password);
     }
-    console.log(testCredentials);
-  }, [testCredentials]);
+  }, []);
 
   const handleSubmit = async (e: any) => {
     e.preventDefault();
@@ -65,7 +64,7 @@ function Login() {
   return (
     <div
       style={{ height: "88vh" }}
-      className="flex flex-col justify-center py-12 sm:px-6 lg:px-8"
+      className="flex flex-col justify-center py-12 sm:px-6 lg:px-8 bg-[var(--color-background)]"
     >
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
@@ -94,7 +93,8 @@ function Login() {
                 type="email"
                 autoComplete="email"
                 required
-                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 text-base focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                value={email}
+                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 text-base focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                   setEmail(e.target.value);
                 }}
@@ -114,7 +114,8 @@ function Login() {
                 type="password"
                 autoComplete="current-password"
                 required
-                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 text-base focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                value={password}
+                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 text-base focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                   setPassword(e.target.value);
                 }}
@@ -124,18 +125,18 @@ function Login() {
               <button
                 type="submit"
                 aria-label="login"
-                className="buttonPrimary"
+                className="w-full bg-[var(--color-primary)] text-white py-2 px-4 rounded-md font-semibold transition-colors hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-primary)]"
                 onClick={(e) => {
                   handleSubmit(e);
                 }}
               >
                 {loading ? (
-                  <div className="flex" data-testid="loading-icon">
+                  <div className="flex justify-center items-center gap-2" data-testid="loading-icon">
                     <SpinningIcon className="size-6 animate-spin" />
                     ログイン中・・・
                   </div>
                 ) : (
-                  <div className="flex" data-testid="finished-loading">
+                  <div className="flex justify-center" data-testid="finished-loading">
                     ログイン
                   </div>
                 )}
@@ -147,7 +148,7 @@ function Login() {
       <div className="flex justify-center m-[10px]">
         <button
           aria-label="go-back"
-          className="align-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+          className="py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-[var(--color-primary)] hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-primary)] transition-colors"
           onClick={() => router.push("/")}
         >
           戻る
