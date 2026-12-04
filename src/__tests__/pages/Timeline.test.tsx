@@ -47,7 +47,15 @@ describe("タイムライン表示", () => {
           authLoading: false,
         }}
       >
-        <commonContext.Provider value={{ shouldStartMocks: true }}>
+        <commonContext.Provider
+          value={{
+            shouldStartMocks: true,
+            testCredentials: {
+              email: "testuser@example.com",
+              password: "testuser",
+            },
+          }}
+        >
           <Timeline />
         </commonContext.Provider>
       </AuthContext.Provider>,

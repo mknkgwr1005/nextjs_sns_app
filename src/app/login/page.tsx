@@ -1,8 +1,9 @@
 "use client";
 import { useRouter } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useContext } from "react";
 import apiClient from "../../lib/apiClient";
 import { useAuth } from "../../context/auth";
+import { commonContext } from "../../context/context";
 import Cookies from "js-cookie";
 import SpinningIcon from "@/components/icons/SpinningIcon";
 
@@ -13,7 +14,17 @@ function Login() {
   const [loading, setLoading] = useState(false);
 
   const { login } = useAuth();
+  const { testCredentials } = useContext(commonContext);
   const router = useRouter();
+
+  useEffect(() => {
+    // 開発者モード時にテストアカウントを自動入力
+    if (process.env.NODE_ENV === "development") {
+      setEmail(testCredentials.email);
+      setPassword(testCredentials.password);
+    }
+    console.log(testCredentials);
+  }, [testCredentials]);
 
   const handleSubmit = async (e: any) => {
     e.preventDefault();
@@ -34,7 +45,7 @@ function Login() {
         },
         {
           withCredentials: true, // クッキーを送信するために必要
-        }
+        },
       );
       const token = response.data.token;
       Cookies.set("token", token, { expires: 7 });
