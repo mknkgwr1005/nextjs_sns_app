@@ -47,7 +47,7 @@ const Signup = () => {
   return (
     <div
       style={{ height: "88vh" }}
-      className="flex flex-col justify-center py-12 sm:px-6 lg:px-8"
+      className="flex flex-col justify-center bg-[var(--color-background)] py-12 sm:px-6 lg:px-8"
     >
       <Head>
         <title>新規作成</title>
@@ -78,7 +78,7 @@ const Signup = () => {
                 type="text"
                 autoComplete="name"
                 required
-                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 text-base focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-base shadow-sm focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                   setusername(e.target.value);
                 }}
@@ -97,7 +97,7 @@ const Signup = () => {
                 type="email"
                 autoComplete="email"
                 required
-                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 text-base focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-base shadow-sm focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                   setEmail(e.target.value);
                 }}
@@ -116,7 +116,7 @@ const Signup = () => {
                 type="password"
                 autoComplete="new-password"
                 required
-                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 text-base focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-base shadow-sm focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                   setPassword(e.target.value);
                 }}
@@ -127,7 +127,7 @@ const Signup = () => {
                 aria-label="signup"
                 type="submit"
                 disabled={loading}
-                className="buttonPrimary"
+                className="w-full rounded-md bg-[var(--color-primary)] px-4 py-2 font-semibold text-white transition-colors hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
                 onClick={(e) => {
                   submit(e);
                 }}
@@ -148,7 +148,7 @@ const Signup = () => {
       <div className="flex justify-center m-[10px]">
         <button
           aria-label="go-back"
-          className="align-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+          className="rounded-md border border-transparent bg-[var(--color-primary)] px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:ring-offset-2"
           onClick={() => router.push("/")}
         >
           戻る
