@@ -9,7 +9,7 @@ import Home from "./Home";
 import { PostStatusesData } from "../types/PostStatusesData";
 import ImageIcon from "./icons/ImageIcon";
 import Image from "next/image";
-import { supabase } from "../lib/supabaseClient";
+import { isSupabaseConfigured, supabase } from "../lib/supabaseClient";
 import { commonContext } from "@/context/context";
 
 const Timeline = () => {
@@ -117,6 +117,13 @@ const Timeline = () => {
         if (shouldStartMocks) {
           mediaUrl = imagePreviewUrl;
         } else {
+          if (!isSupabaseConfigured) {
+            alert(
+              "画像投稿には NEXT_PUBLIC_SUPABASE_URL と NEXT_PUBLIC_SUPABASE_ANON_KEY の設定が必要です",
+            );
+            return;
+          }
+
           const id = crypto.randomUUID();
           const fileExt = imageFile.name.split(".").pop();
           const filePath = `${id}.${fileExt}`;
