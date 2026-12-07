@@ -1,6 +1,5 @@
 import { Post as PostType } from "../types/Post";
 import Link from "next/link";
-import Image from "next/image";
 import PostFooter from "./PostFooter";
 import { PostDataType } from "../types/PostDataType";
 import { PostStatusesData } from "../types/PostStatusesData";
@@ -79,11 +78,10 @@ const Post = (props: Props) => {
               {postData.post.content}
             </p>
             {postData.post.mediaUrl ? (
-              <Image
+              <img
                 src={postData.post.mediaUrl}
-                width={600}
-                height={600}
                 alt="Post media"
+                style={{ maxWidth: "100%", height: "auto" }}
               />
             ) : null}
             {loginUserId !== undefined && (
