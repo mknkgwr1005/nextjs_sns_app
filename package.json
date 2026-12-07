@@ -19,6 +19,7 @@
     "next": "^16.5.0",
     "react": "^19",
     "react-dom": "^19",
+    "react-intersection-observer": "^11.0.1",
     "sass": "^1.89.2",
     "supabase": "^2.30.4"
   },

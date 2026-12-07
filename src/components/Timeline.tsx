@@ -32,34 +32,29 @@ const Timeline = () => {
    * ポストの取得
    */
   const fetchLatestPost = useCallback(async () => {
-    setLoading(true);
     try {
       if (!user) {
-        return setLoading(false);
+        return;
       }
 
-      if (!showAllUsers) {
-        await apiClient
-          .get(`/posts/get_following_post`, {
-            params: { postLength: postLength },
-          })
-          .then((res) => {
-            setLatestPosts(res.data);
-            setLoading(false);
-          });
-      } else {
-        const res = await apiClient.get("/posts/get_latest_post", {
-          params: {
-            postLength: postLength,
-          },
-        });
-        setLatestPosts(res.data);
-        setLoading(false);
-      }
+      const endpoint = showAllUsers
+        ? "/posts/get_latest_post"
+        : "/posts/get_following_post";
+      const res = await apiClient.get(endpoint, {
+        params: { postLength },
+      });
+      setLatestPosts(res.data);
     } catch (error) {
+      console.error(error);
       window.alert("ログインしてください");
+    } finally {
+      setLoading(false);
     }
   }, [showAllUsers, postLength, user]);
+
+  const loadMorePosts = useCallback(() => {
+    setPostLength((currentLength) => currentLength + 10);
+  }, []);
 
   /**
    * ポストのいいね、リプライ、リポスト数の表示
@@ -159,7 +154,7 @@ const Timeline = () => {
   };
 
   return (
-    <div data-testid="timeline">
+    <div data-testid="timeline" className="timeline">
       <div className="min-h-screen ">
         {authLoading ? (
           <Loader />
@@ -178,9 +173,7 @@ const Timeline = () => {
                 >
                   <button
                     className={`buttonBase buttonTab w-1/2 ${
-                      !showAllUsers
-                        ? "buttonTabActive"
-                        : "buttonTabInactive"
+                      !showAllUsers ? "buttonTabActive" : "buttonTabInactive"
                     }`}
                     id="following"
                     aria-label="following-only"
@@ -191,9 +184,7 @@ const Timeline = () => {
                   </button>
                   <button
                     className={`buttonBase buttonTab w-1/2 ${
-                      showAllUsers
-                        ? "buttonTabActive"
-                        : "buttonTabInactive"
+                      showAllUsers ? "buttonTabActive" : "buttonTabInactive"
                     }`}
                     id="allUsers"
                     aria-label="all-users"
@@ -249,7 +240,7 @@ const Timeline = () => {
                 </form>
               </div>
               {latestPosts && latestPosts.length > 0 ? (
-                latestPosts.map((postData: PostDataType) => (
+                latestPosts.map((postData: PostDataType, index) => (
                   <Post
                     key={`${postData.type}-${postData.post.id}-${postData.createdAt}`}
                     postData={postData}
@@ -257,6 +248,8 @@ const Timeline = () => {
                     fetchLatestPost={fetchLatestPost}
                     postIds={postIds}
                     postStatuses={postStatuses}
+                    isLastPost={index === latestPosts.length - 1}
+                    loadMorePosts={loadMorePosts}
                   />
                 ))
               ) : (

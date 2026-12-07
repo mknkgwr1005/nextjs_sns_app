@@ -5,6 +5,8 @@ import PostFooter from "./PostFooter";
 import { PostDataType } from "../types/PostDataType";
 import { PostStatusesData } from "../types/PostStatusesData";
 import ProfileIcon from "./icons/ProfileIcon";
+import { useInView } from "react-intersection-observer";
+import { useEffect } from "react";
 
 type Props = {
   postData: PostDataType;
@@ -12,14 +14,33 @@ type Props = {
   fetchLatestPost: () => void;
   postIds: number[];
   postStatuses: PostStatusesData;
+  isLastPost?: boolean;
+  loadMorePosts?: () => void;
 };
 
 const Post = (props: Props) => {
-  const { postData, loginUserId, fetchLatestPost, postIds, postStatuses } =
-    props;
+  const {
+    postData,
+    loginUserId,
+    fetchLatestPost,
+    postIds,
+    postStatuses,
+    isLastPost = false,
+    loadMorePosts,
+  } = props;
+
+  const { ref, inView } = useInView({
+    threshold: 0,
+  });
+
+  useEffect(() => {
+    if (inView) {
+      loadMorePosts?.();
+    }
+  }, [inView, loadMorePosts]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" ref={isLastPost ? ref : undefined}>
       <div className="bg-white shadow-md rounded p-4 mb-4">
         {postData.type === "repost" ? (
           <header className="mb-4 text-gray-500">
