@@ -21,16 +21,14 @@ export const UserProfileContent = ({ profile, posts, token }: Params) => {
             data-testid="user-profile"
           >
             <div className="flex items-center w-full">
-              <div>
-                <ProfileHeader
-                  username={profile.user.username}
-                  userId={profile.userId}
-                  bio={profile.bio ?? ""}
-                  profileImageUrl={
-                    profile.profileImageUrl ?? "/default-params.profile.png"
-                  }
-                />
-              </div>
+              <ProfileHeader
+                username={profile.user.username}
+                userId={profile.userId}
+                bio={profile.bio ?? ""}
+                profileImageUrl={
+                  profile.profileImageUrl ?? "/default-params.profile.png"
+                }
+              />
             </div>
             {/* フォロー状態の表示 */}
             <FollowStatusInfo

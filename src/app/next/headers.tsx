@@ -32,19 +32,21 @@ export default function ProfileHeader({
         className="flex items-start justify-between w-full"
         data-testid="profile-header"
       >
-        <div className="flex items-center">
+        <div className="flex items-start">
           <ProfileIcon
             profileImageUrl={localImageUrl}
             size={80}
             dataTestid="profile-image"
           />
-          <div className="ml-4 min-w-[300px]">
+
+          <div className="ml-4">
             <h2
               className="text-2xl font-semibold mb-1"
               data-testid="profile-username"
             >
               {localUsername}
             </h2>
+
             <p className="text-gray-600" data-testid="profile-bio">
               {localBio}
             </p>
@@ -52,16 +54,14 @@ export default function ProfileHeader({
         </div>
 
         {user?.id === userId && (
-          <div className="min-w-[auto] text-center">
-            <button
-              data-testid="edit-profile"
-              onClick={() => setIsModalOpen(true)}
-              className="buttonBase buttonPrimary"
-              aria-label="edit-profile"
-            >
-              プロフィール編集
-            </button>
-          </div>
+          <button
+            data-testid="edit-profile"
+            onClick={() => setIsModalOpen(true)}
+            className="buttonBase buttonPrimary"
+            aria-label="edit-profile"
+          >
+            編集
+          </button>
         )}
       </div>
 
