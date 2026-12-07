@@ -39,6 +39,7 @@ export const UserProfileContent = ({ profile, posts, token }: Params) => {
             />
           </div>
         )}
+
         {/* 投稿一覧 */}
         {posts.length > 0 ? (
           posts.map((post: Post) => (

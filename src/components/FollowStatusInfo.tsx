@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import FollowButtons from "./FollowButtons";
 import Loader from "./Loader";
 import { fetchFollowStatus } from "../context/fetchFollowStatus";
@@ -9,7 +10,11 @@ type Props = {
   token: string;
 };
 
-export default function FollowStatusInfo({ profileUserId, token }: Props) {
+export default function FollowStatusInfo({
+  profileUserId,
+  token,
+}: Props) {
+  const router = useRouter();
   const [isFollowing, setIsFollowing] = useState(false);
   const [isFollowed, setIsFollowed] = useState(false);
   const [isOwnProfile, setIsOwnProfile] = useState<boolean | null>(null);
@@ -24,8 +29,8 @@ export default function FollowStatusInfo({ profileUserId, token }: Props) {
           setIsFollowing(value.isFollowing);
           setIsFollowed(value.isFollowed);
           setIsOwnProfile(value.isOwnProfile);
-          setFollowingCount(value.followersCount);
-          setFollowersCount(value.followingCount);
+          setFollowingCount(value.followingCount);
+          setFollowersCount(value.followersCount);
         }
       } catch (error) {
         console.error("フォロー状態の取得に失敗しました", error);
@@ -51,10 +56,20 @@ export default function FollowStatusInfo({ profileUserId, token }: Props) {
       )}
       {/* フォロー数表示 */}
       <div className="mt-4">
-        <span className="font-semibold">フォロー中: {followingCount}人</span>
-        <span className="ml-4 font-semibold">
+        <button
+          type="button"
+          className="font-semibold hover:underline"
+          onClick={() => router.push(`/profile/${profileUserId}/follow-list/following`)}
+        >
+          フォロー中: {followingCount}人
+        </button>
+        <button
+          type="button"
+          className="ml-4 font-semibold hover:underline"
+          onClick={() => router.push(`/profile/${profileUserId}/follow-list/followers`)}
+        >
           フォロワー: {followersCount}人
-        </span>
+        </button>
       </div>
     </div>
   );

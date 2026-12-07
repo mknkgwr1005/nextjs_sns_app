@@ -56,7 +56,7 @@ export default function ProfileHeader({
             <button
               data-testid="edit-profile"
               onClick={() => setIsModalOpen(true)}
-              className="buttonBase buttonText"
+              className="buttonBase buttonPrimary"
               aria-label="edit-profile"
             >
               プロフィール編集
