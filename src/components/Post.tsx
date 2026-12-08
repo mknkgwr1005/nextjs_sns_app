@@ -40,7 +40,7 @@ const Post = (props: Props) => {
 
   return (
     <div className="space-y-6" ref={isLastPost ? ref : undefined}>
-      <div className="bg-white shadow-md rounded p-4 mb-4">
+      <div className="bg-white shadow-md rounded px-[40px] py-[20px] mb-4">
         {postData.type === "repost" ? (
           <header className="mb-4 text-gray-500">
             {" "}

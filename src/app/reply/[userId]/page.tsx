@@ -54,7 +54,7 @@ function ReplyList({ userId, accountId }: { userId: string; accountId?: string }
     <>
       <ul className="space-y-3">
         {replies.map(({ id, author, authorId, content, createdAt, parent }) => (
-          <li key={id} className="rounded-lg bg-white p-4 shadow-sm">
+          <li key={id} className="rounded-lg bg-white px-[40px] py-[20px] shadow-sm">
             <Link
               href={`/profile/${authorId}`}
               className="flex gap-3 rounded hover:bg-gray-50 focus-visible:outline focus-visible:outline-2"
