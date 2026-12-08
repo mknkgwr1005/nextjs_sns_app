@@ -117,7 +117,7 @@ export const PostFooter = ({
   return (
     <>
       <div>
-        <footer className="flex justify-around gap-8">
+        <footer className="mt-[10px] flex justify-around gap-8">
           <button
             id="replies"
             aria-label="replies"
