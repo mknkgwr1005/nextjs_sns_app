@@ -50,8 +50,15 @@ describe("ナビゲーションバーの動作確認", () => {
     expect(screen.getByRole("link", { name: "検索" })).toHaveAttribute("href", "/search");
   });
 
-  it("未実装の通知・リプライ・設定項目は無効になっている", () => {
-    ["通知", "リプライ", "設定"].forEach((label) => {
+  it("リプライ一覧へ遷移するリンクが表示される", () => {
+    expect(screen.getByRole("link", { name: "リプライ" })).toHaveAttribute(
+      "href",
+      "/reply/1",
+    );
+  });
+
+  it("未実装の通知・設定項目は無効になっている", () => {
+    ["通知", "設定"].forEach((label) => {
       expect(screen.getByRole("button", { name: label })).toBeDisabled();
     });
   });

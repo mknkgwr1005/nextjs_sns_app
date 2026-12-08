@@ -11,6 +11,7 @@ import {
   replyResponse,
 } from "./data/apiResponses";
 import {
+  dummyFollower,
   dummyFollowerPost,
   dummyPost,
   dummyProfile,
@@ -302,6 +303,30 @@ export const handlers = [
       },
       { status: 201 },
     );
+  }),
+
+  http.get("*/api/posts/reply/:userId", ({ params, request }) => {
+    if (request.headers.get("authorization") !== `Bearer ${accessToken}`) {
+      return HttpResponse.json({ message: "権限がありません。" }, { status: 401 });
+    }
+    if (params.userId !== String(dummyUser.id)) {
+      return HttpResponse.json({ message: "この一覧を取得する権限がありません。" }, { status: 403 });
+    }
+
+    return HttpResponse.json([
+      {
+        id: 20,
+        content: "こんにちは！",
+        createdAt: fixedTimestamp,
+        authorId: 2,
+        author: {
+          username: dummyFollower.username,
+          accountId: dummyFollower.accountId,
+          profile: { profileImageUrl: dummyFollower.profile?.profileImageUrl },
+        },
+        parent: { content: dummyPost.content },
+      },
+    ]);
   }),
 
   http.post("*/api/posts/reply/:parentId", async ({ params, request }) => {
