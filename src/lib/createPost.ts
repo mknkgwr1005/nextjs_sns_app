@@ -1,5 +1,4 @@
 import apiClient from "./apiClient";
-import { isSupabaseConfigured, supabase } from "./supabaseClient";
 
 export const POST_CREATED_EVENT = "post-created";
 
@@ -22,25 +21,29 @@ export const createPost = async ({
     if (shouldStartMocks) {
       mediaUrl = imagePreviewUrl;
     } else {
-      if (!isSupabaseConfigured) {
-        throw new Error(
-          "画像投稿には NEXT_PUBLIC_SUPABASE_URL と NEXT_PUBLIC_SUPABASE_ANON_KEY の設定が必要です",
-        );
+      const signedUrlResponse = await apiClient.post(
+        "/posts/upload_signed_url",
+        {
+          fileName: imageFile.name,
+          contentType: imageFile.type || "application/octet-stream",
+        },
+      );
+
+      const { signedUrl, publicUrl } = signedUrlResponse.data;
+
+      const uploadResponse = await fetch(signedUrl, {
+        method: "PUT",
+        headers: {
+          "Content-Type": imageFile.type || "application/octet-stream",
+        },
+        body: imageFile,
+      });
+
+      if (!uploadResponse.ok) {
+        throw new Error("署名URLへの画像アップロードに失敗しました");
       }
 
-      const filePath = `${crypto.randomUUID()}.${imageFile.name.split(".").pop()}`;
-      const { error } = await supabase.storage
-        .from("post-images")
-        .upload(filePath, imageFile, {
-          cacheControl: "3600",
-          upsert: false,
-        });
-      if (error) throw error;
-
-      const { data: publicUrlData } = supabase.storage
-        .from("post-images")
-        .getPublicUrl(filePath);
-      mediaUrl = publicUrlData.publicUrl;
+      mediaUrl = publicUrl;
     }
   }
 
