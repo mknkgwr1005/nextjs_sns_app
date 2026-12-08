@@ -32,7 +32,7 @@ describe("CommentModal", () => {
     mockFetchLatestPost.mockClear();
   });
 
-  it("リプライが即時反映されるか（API呼び出し＋モーダル閉鎖＋fetchLatestPost呼び出し）", async () => {
+  it("リプライ投稿後に更新を行い、返信先のモーダルを表示し続ける", async () => {
     render(<Wrapper />);
     const message = "こんにちは";
 
@@ -51,6 +51,8 @@ describe("CommentModal", () => {
     });
 
     expect(mockFetchLatestPost).toHaveBeenCalled();
+    expect(await screen.findByRole("status")).toHaveTextContent("リプライを投稿しました。");
+    expect(screen.getByRole("dialog", { name: "リプライ" })).toBeInTheDocument();
 
     await waitFor(() => {
       expect(

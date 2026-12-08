@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { useParams } from "next/navigation";
 import RepliesPage from "@/app/reply/[userId]/page";
 import { useAuth } from "@/context/auth";
@@ -14,7 +15,7 @@ jest.mock("@/components/Home", () => () => <p>ホーム画面</p>);
 
 const mockGet = jest.mocked(apiClient.get);
 const auth = {
-  user: { id: 1, username: "Taro", email: "taro@example.test" },
+  user: { id: 1, username: "Taro", email: "taro@example.test", accountId: "taro" },
   authLoading: false,
   login: jest.fn(),
   logout: jest.fn(),
@@ -45,8 +46,16 @@ it("読み込み後に返信本文と返信者のプロフィールリンクを�
     "/profile/2",
   );
   expect(screen.getByText("@hanako")).toBeInTheDocument();
+  expect(screen.getByText("@taro")).toBeInTheDocument();
+  expect(screen.queryByText(/ID: [12]/)).not.toBeInTheDocument();
   expect(screen.getByText("こんにちは")).toBeInTheDocument();
-  expect(screen.getByText("返信先の投稿 元の投稿")).toBeInTheDocument();
+  expect(screen.queryByText("元の投稿")).not.toBeInTheDocument();
+  const dialog = document.querySelector("dialog")!;
+  dialog.showModal = jest.fn(() => dialog.setAttribute("open", ""));
+  const replyButton = screen.getByRole("button", { name: /返信先の投稿を表示/ });
+  expect(replyButton.previousElementSibling).toHaveTextContent("@taro");
+  await userEvent.click(replyButton);
+  expect(screen.getByRole("dialog", { name: "返信先の投稿" })).toHaveTextContent("元の投稿");
   expect(mockGet).toHaveBeenCalledWith("/posts/reply/1", expect.any(Object));
 });
 

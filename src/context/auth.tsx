@@ -4,7 +4,7 @@ import apiClient from "../lib/apiClient";
 import { useRouter } from "next/navigation";
 
 type AuthContextTypes = {
-  user: null | { id: number; username: string; email: string };
+  user: null | { id: number; username: string; email: string; accountId?: string };
   login: (token: string) => void;
   logout: () => void;
   authLoading: boolean;
@@ -26,11 +26,7 @@ export const useAuth = () => {
 };
 
 export const AuthProvider = ({ children }: AuthProviderProps) => {
-  const [user, setUser] = useState<null | {
-    id: number;
-    email: string;
-    username: string;
-  }>(null);
+  const [user, setUser] = useState<AuthContextTypes["user"]>(null);
 
   const router = useRouter();
 

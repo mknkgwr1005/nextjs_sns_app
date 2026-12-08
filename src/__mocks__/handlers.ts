@@ -186,6 +186,7 @@ export const handlers = [
         id: dummyUser.id,
         email: dummyUser.email,
         username: dummyUser.username,
+        accountId: dummyUser.accountId,
       },
     }),
   ),
@@ -268,6 +269,7 @@ export const handlers = [
       content: post.content,
       createdAt: post.createdAt,
       authorId: post.authorId,
+      mediaUrl: post.mediaUrl ?? null,
       author: {
         id: post.author.id,
         username: post.author.username,
@@ -324,7 +326,7 @@ export const handlers = [
           accountId: dummyFollower.accountId,
           profile: { profileImageUrl: dummyFollower.profile?.profileImageUrl },
         },
-        parent: { content: dummyPost.content },
+        parent: { content: dummyPost.content, mediaUrl: dummyPost.mediaUrl ?? null },
       },
     ]);
   }),
