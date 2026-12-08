@@ -72,16 +72,10 @@ const NavBar = () => {
             <HomeIcon aria-hidden="true" className="h-6 w-6 shrink-0" />
             <span>ホーム</span>
           </Link>
-          <button
-            type="button"
-            aria-label="検索"
-            title="検索（未対応）"
-            disabled
-            className={unavailableItemClassName}
-          >
+          <Link href="/search" className={navItemClassName}>
             <SearchIcon className="h-6 w-6 shrink-0" />
             <span>検索</span>
-          </button>
+          </Link>
           <button
             type="button"
             aria-label="通知"

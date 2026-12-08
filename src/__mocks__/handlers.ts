@@ -224,13 +224,16 @@ export const handlers = [
   }),
 
   http.get("*/api/posts/get_latest_post", ({ request }) => {
-    const postLength = Number(
-      new URL(request.url).searchParams.get("postLength"),
-    );
+    const params = new URL(request.url).searchParams;
+    const postLength = Number(params.get("postLength"));
+    const searchWord = params.get("searchWord")?.replace(/　/g, " ").trim();
+    const posts = searchWord
+      ? timeline.filter(({ type, post }) => type === "post" && post.content.includes(searchWord))
+      : timeline;
     return HttpResponse.json(
       Number.isFinite(postLength) && postLength > 0
-        ? timeline.slice(0, postLength)
-        : timeline,
+        ? posts.slice(0, postLength)
+        : posts,
     );
   }),
 
