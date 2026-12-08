@@ -8,6 +8,7 @@ import ProfileIcon from "@/components/icons/ProfileIcon";
 
 type Props = {
   username: string;
+  accountId?: string;
   userId: number;
   bio: string;
   profileImageUrl: string;
@@ -15,6 +16,7 @@ type Props = {
 
 export default function ProfileHeader({
   username,
+  accountId,
   userId,
   bio,
   profileImageUrl,
@@ -46,6 +48,9 @@ export default function ProfileHeader({
             >
               {localUsername}
             </h2>
+            {accountId && (
+              <p className="mb-1 break-all text-sm text-gray-500">@{accountId}</p>
+            )}
 
             <p className="text-gray-600" data-testid="profile-bio">
               {localBio}

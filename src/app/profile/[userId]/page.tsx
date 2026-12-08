@@ -12,6 +12,7 @@ type ProfileData = {
   profileImageUrl: string | null;
   user: {
     username: string;
+    accountId: string;
   };
 };
 
@@ -21,6 +22,7 @@ type ProfilePostData = {
   createdAt: string;
   author: {
     username: string;
+    accountId: string;
   };
 };
 

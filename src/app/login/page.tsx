@@ -8,7 +8,7 @@ import Cookies from "js-cookie";
 import SpinningIcon from "@/components/icons/SpinningIcon";
 
 function Login() {
-  const [email, setEmail] = useState<string>("");
+  const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState<string>("");
   const [errormsg, setErrorMsg] = useState<string>("");
   const [loading, setLoading] = useState(false);
@@ -20,26 +20,24 @@ function Login() {
   useEffect(() => {
     // モックを使用する場合はテストアカウントを自動入力
     if (shouldStartMocks) {
-      setEmail(testCredentials.email);
+      setIdentifier(testCredentials.email);
       setPassword(testCredentials.password);
     }
   }, [shouldStartMocks, testCredentials.email, testCredentials.password]);
 
-  const handleSubmit = async (e: any) => {
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (email === "" || password === "") {
-      return setErrorMsg("メールアドレスまたはパスワードを入力してください。");
-    }
-    if (email === "" || password === "") {
-      return setErrorMsg("メールアドレスまたはパスワードを入力してください。");
+    if (!identifier.trim() || !password) {
+      return setErrorMsg("メールアドレスまたはアカウントIDと、パスワードを入力してください。");
     }
     try {
+      setErrorMsg("");
       setLoading(true);
       const response = await apiClient.post(
         "/auth/login",
         {
-          email,
+          identifier: identifier.trim(),
           password,
         },
         {
@@ -58,7 +56,7 @@ function Login() {
       if (error.response?.data?.error) {
         const message = error.response.data.error;
         if (message === "your email address or password is not registered") {
-          errorMessage = "メールアドレスまたはパスワードが間違っています";
+          errorMessage = "メールアドレス・アカウントID、またはパスワードが間違っています";
         } else {
           errorMessage = "サーバーエラー：" + message;
         }
@@ -86,32 +84,32 @@ function Login() {
               {errormsg}
             </p>
           ) : null}
-          <form>
+          <form onSubmit={handleSubmit}>
             <div>
               <label
-                htmlFor="email"
-                aria-label="email"
+                htmlFor="identifier"
                 className="block text-sm font-medium text-gray-700"
               >
-                メールアドレス
+                メールアドレスまたはアカウントID
               </label>
               <input
-                id="email"
-                name="email"
-                type="email"
-                autoComplete="email"
+                id="identifier"
+                name="identifier"
+                type="text"
+                autoComplete="username"
+                autoCapitalize="none"
+                spellCheck={false}
                 required
-                value={email}
+                value={identifier}
                 className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 text-base focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                  setEmail(e.target.value);
+                  setIdentifier(e.target.value);
                 }}
               />
             </div>
             <div className="mt-6">
               <label
                 htmlFor="password"
-                aria-label="password"
                 className="block text-sm font-medium text-gray-700"
               >
                 パスワード
@@ -134,9 +132,7 @@ function Login() {
                 type="submit"
                 aria-label="login"
                 className="buttonBase buttonPrimary w-full"
-                onClick={(e) => {
-                  handleSubmit(e);
-                }}
+                disabled={loading}
               >
                 {loading ? (
                   <div

@@ -18,6 +18,7 @@ export const dummyUser = new User(
   [],
   [],
   [],
+  "taro",
 );
 
 export const dummyFollower = new User(
@@ -30,6 +31,7 @@ export const dummyFollower = new User(
   [],
   [],
   [],
+  "hanako",
 );
 
 export const dummyProfile = new Profile(

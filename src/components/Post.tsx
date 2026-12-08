@@ -64,6 +64,11 @@ const Post = (props: Props) => {
                 <h2 className="font-semibold text-md">
                   {postData.post.author.username}
                 </h2>
+                {postData.post.author.accountId && (
+                  <p className="break-all text-sm text-gray-500">
+                    @{postData.post.author.accountId}
+                  </p>
+                )}
               </div>
               <div className="text-gray-500 text-xs">
                 {new Date(postData.post.createdAt).toLocaleString("ja-JP")}

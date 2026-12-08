@@ -105,8 +105,8 @@ const mockApiClient = {
         data: replyResponse,
       });
     } else if (url === "/auth/login") {
-      const { email, password } = body || {};
-      if (email === "fail@example.com" && password === "failpass") {
+      const { identifier, email, password } = body || {};
+      if ((identifier ?? email) === "fail@example.com" && password === "failpass") {
         return new Promise((_, reject) => {
           setTimeout(() => {
             // 意図的に遅延させないと、ローディングが表示されない

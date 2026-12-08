@@ -23,6 +23,7 @@ export const UserProfileContent = ({ profile, posts, token }: Params) => {
             <div className="flex items-center w-full">
               <ProfileHeader
                 username={profile.user.username}
+                accountId={profile.user.accountId}
                 userId={profile.userId}
                 bio={profile.bio ?? ""}
                 profileImageUrl={
@@ -59,6 +60,11 @@ export const UserProfileContent = ({ profile, posts, token }: Params) => {
                   <h2 className="font-semibold text-md">
                     {post.author.username}
                   </h2>
+                  {post.author.accountId && (
+                    <p className="break-all text-sm text-gray-500">
+                      @{post.author.accountId}
+                    </p>
+                  )}
                   <p className="text-gray-500 text-sm">
                     {new Date(post.createdAt).toLocaleString()}
                   </p>

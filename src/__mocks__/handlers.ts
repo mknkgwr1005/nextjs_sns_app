@@ -33,6 +33,7 @@ type SerializedProfile = {
 type SerializedUser = {
   id: number;
   username: string;
+  accountId?: string;
   email: string;
   profile?: SerializedProfile;
 };
@@ -62,6 +63,7 @@ const serializeUser = (
 ): SerializedUser => ({
   id: user.id,
   username: user.username,
+  accountId: user.accountId,
   email: user.email,
   ...(includeProfile && user.profile
     ? { profile: serializeProfile(user.profile, false) }
@@ -135,13 +137,17 @@ export const handlers = [
   http.post("*/api/auth/register", async ({ request }) => {
     const body = (await request.json()) as {
       username?: string;
+      accountId?: string;
       email?: string;
       password?: string;
     };
-    const { username, email, password } = body;
+    const { username, accountId, email, password } = body;
 
-    if (!username || !email || !password) {
+    if (!username || !accountId || !email || !password) {
       return HttpResponse.json({ error: "Invalid Value" }, { status: 401 });
+    }
+    if (!/^[a-zA-Z0-9_-]{3,32}$/.test(accountId)) {
+      return HttpResponse.json({ error: "Invalid account ID" }, { status: 400 });
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return HttpResponse.json(
@@ -153,15 +159,18 @@ export const handlers = [
       return HttpResponse.json({ error: "Invalid password" }, { status: 401 });
     }
 
-    return HttpResponse.json({ user: serializeUser(dummyUser) });
+    return HttpResponse.json({
+      user: { ...serializeUser(dummyUser), accountId: accountId.toLowerCase() },
+    });
   }),
 
   http.post("*/api/auth/login", async ({ request }) => {
     const body = (await request.json()) as {
+      identifier?: string;
       email?: string;
       password?: string;
     };
-    if (body.email === "fail@example.com" && body.password === "failpass") {
+    if ((body.identifier ?? body.email) === "fail@example.com" && body.password === "failpass") {
       return HttpResponse.json(
         { error: "your email address or password is not registered" },
         { status: 401 },
@@ -257,9 +266,11 @@ export const handlers = [
       id: post.id,
       content: post.content,
       createdAt: post.createdAt,
+      authorId: post.authorId,
       author: {
         id: post.author.id,
         username: post.author.username,
+        accountId: post.author.accountId,
         profile: {
           profileImageUrl: post.author.profile?.profileImageUrl ?? null,
         },

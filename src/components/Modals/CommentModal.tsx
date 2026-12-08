@@ -85,8 +85,14 @@ export const CommentModal = ({
 
           <div className="bg-white shadow-md rounded mb-4">
             <form>
+              {parentPost?.author.accountId && (
+                <p id="reply-recipient" className="mb-2 break-all text-sm text-gray-500">
+                  返信先 @{parentPost.author.accountId}
+                </p>
+              )}
               <textarea
                 aria-label="reply-content"
+                aria-describedby={parentPost?.author.accountId ? "reply-recipient" : undefined}
                 className="w-full h-24 p-2 border border-gray-300 rounded resize-none focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
                 placeholder="What's on your mind?"
                 value={postText}

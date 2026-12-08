@@ -13,7 +13,8 @@ export class User {
     private _profile: Profile | null,
     private _followers: Follow[],
     private _following: Follow[],
-    private _likes: Like[]
+    private _likes: Like[],
+    private _accountId?: string,
   ) {}
 
   public get id(): number {
@@ -28,6 +29,10 @@ export class User {
   }
   public set username(username: string) {
     this._username = username;
+  }
+
+  public get accountId(): string | undefined {
+    return this._accountId;
   }
 
   public get email(): string {

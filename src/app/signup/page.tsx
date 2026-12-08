@@ -1,5 +1,6 @@
 "use client";
-import React from "react";
+import React, { type SubmitEvent } from "react";
+import { isAxiosError } from "axios";
 import Head from "next/head";
 import { useState } from "react";
 import apiClient from "../../lib/apiClient";
@@ -7,6 +8,7 @@ import { useRouter } from "next/navigation";
 import SpinningIcon from "@/components/icons/SpinningIcon";
 
 const Signup = () => {
+  const [accountId, setAccountId] = useState<string>("");
   const [username, setusername] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
@@ -15,23 +17,28 @@ const Signup = () => {
 
   const router = useRouter();
 
-  const submit = async (e: any) => {
+  const submit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setErrorMsg("");
 
     try {
       setLoading(true);
       await apiClient.post("/auth/register", {
         username,
+        accountId,
         email,
         password,
       });
-      setLoading(false);
-
       router.push("/login");
-    } catch (error: any) {
-      setLoading(false);
-      const message = error.response.data.error;
-      if (message === "Invalid email address") {
+    } catch (error) {
+      const message = isAxiosError<{ error: string }>(error)
+        ? error.response?.data.error
+        : undefined;
+      if (message === "Invalid account ID") {
+        setErrorMsg("アカウントIDは半角英数字、_、- の3〜32文字で入力してください。");
+      } else if (message === "Account ID already exists") {
+        setErrorMsg("このアカウントIDはすでに使われています。");
+      } else if (message === "Invalid email address") {
         setErrorMsg("入力されたメールアドレスの形式が正しくありません。");
       } else if (message === "Invalid password") {
         setErrorMsg("入力されたパスワードの形式が正しくありません。");
@@ -40,8 +47,10 @@ const Signup = () => {
       } else if (message === "Invalid Value") {
         setErrorMsg("正しい値を入力してください。");
       } else {
-        setErrorMsg(message);
+        setErrorMsg("登録できませんでした。時間をおいてもう一度お試しください。");
       }
+    } finally {
+      setLoading(false);
     }
   };
   return (
@@ -59,7 +68,7 @@ const Signup = () => {
       </div>
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
         <div className="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
-          <form>
+          <form onSubmit={submit}>
             <div>
               {errorMsg ? (
                 <p className="text-red-400 font-bold" data-testid="errorMsg">
@@ -67,7 +76,7 @@ const Signup = () => {
                 </p>
               ) : null}
               <label
-                htmlFor="email"
+                htmlFor="name"
                 className="block text-sm font-medium text-gray-700"
               >
                 お名前
@@ -83,6 +92,29 @@ const Signup = () => {
                   setusername(e.target.value);
                 }}
               />
+              <label
+                htmlFor="accountId"
+                className="block text-sm font-medium text-gray-700"
+              >
+                アカウントID
+              </label>
+              <input
+                id="accountId"
+                name="accountId"
+                type="text"
+                autoComplete="username"
+                autoCapitalize="none"
+                maxLength={32}
+                aria-describedby="accountId-hint"
+                required
+                className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-base shadow-sm focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                  setAccountId(e.target.value);
+                }}
+              />
+              <p id="accountId-hint" className="mt-1 text-sm text-gray-600">
+                半角英数字・_・- の3〜32文字。英字は小文字で登録されます。
+              </p>
             </div>
             <div className="mt-6">
               <label
@@ -128,9 +160,6 @@ const Signup = () => {
                 type="submit"
                 disabled={loading}
                 className="buttonBase buttonPrimary w-full"
-                onClick={(e) => {
-                  submit(e);
-                }}
               >
                 {loading ? (
                   <div className="flex justify-center">
