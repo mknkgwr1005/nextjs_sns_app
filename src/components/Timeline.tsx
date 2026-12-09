@@ -1,6 +1,5 @@
 "use client";
 import { useCallback, useContext, useEffect, useState } from "react";
-import apiClient from "../lib/apiClient";
 import Post from "./Post";
 import { useAuth } from "../context/auth";
 import { PostDataType } from "../types/PostDataType";
@@ -11,6 +10,8 @@ import ImageIcon from "./icons/ImageIcon";
 import Image from "next/image";
 import { commonContext } from "@/context/context";
 import { createPost, POST_CREATED_EVENT } from "../lib/createPost";
+import { fetchLatestPosts } from "@/lib/latestPosts";
+import apiClient from "@/lib/apiClient";
 
 const Timeline = () => {
   const [postText, setPostText] = useState<string>("");
@@ -37,13 +38,11 @@ const Timeline = () => {
         return;
       }
 
-      const endpoint = showAllUsers
-        ? "/posts/get_latest_post"
-        : "/posts/get_following_post";
-      const res = await apiClient.get(endpoint, {
-        params: { postLength },
+      const posts = await fetchLatestPosts({
+        postLength,
+        showAllUsers,
       });
-      setLatestPosts(res.data);
+      setLatestPosts(posts);
     } catch (error) {
       console.error(error);
       window.alert("ログインしてください");
