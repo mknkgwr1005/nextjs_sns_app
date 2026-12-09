@@ -76,16 +76,10 @@ const NavBar = () => {
             <SearchIcon className="h-6 w-6 shrink-0" />
             <span>検索</span>
           </Link>
-          <button
-            type="button"
-            aria-label="通知"
-            title="通知（未対応）"
-            disabled
-            className={unavailableItemClassName}
-          >
+          <Link href="/notifications" className={navItemClassName}>
             <NotificationIcon className="h-6 w-6 shrink-0" />
             <span>通知</span>
-          </button>
+          </Link>
           <Link href={`/reply/${user.id}`} className={navItemClassName}>
             <ReplyIcon className="h-6 w-6 shrink-0" />
             <span>リプライ</span>

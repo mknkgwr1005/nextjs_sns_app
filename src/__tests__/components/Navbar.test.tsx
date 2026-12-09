@@ -57,10 +57,12 @@ describe("ナビゲーションバーの動作確認", () => {
     );
   });
 
-  it("未実装の通知・設定項目は無効になっている", () => {
-    ["通知", "設定"].forEach((label) => {
-      expect(screen.getByRole("button", { name: label })).toBeDisabled();
-    });
+  it("通知画面へ遷移するリンクが表示され、設定項目は無効になっている", () => {
+    expect(screen.getByRole("link", { name: "通知" })).toHaveAttribute(
+      "href",
+      "/notifications",
+    );
+    expect(screen.getByRole("button", { name: "設定" })).toBeDisabled();
   });
 
   it("新規投稿ボタンから投稿モーダルを開ける", async () => {
