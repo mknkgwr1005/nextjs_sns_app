@@ -4,7 +4,7 @@ import Home from "@/components/Home";
 import Loader from "@/components/Loader";
 import ReplyIcon from "@/components/icons/ReplyIcon";
 import RepostIcon from "@/components/icons/RepostIcon";
-import StarSolidIcon from "@/components/icons/StarSolidIcon";
+import { HeartIcon } from "@heroicons/react/24/solid";
 import { useAuth } from "@/context/auth";
 import apiClient from "@/lib/apiClient";
 import { useEffect, useState } from "react";
@@ -26,8 +26,8 @@ const notificationTypes = {
   LIKE: {
     message: "があなたの投稿にいいねしました",
     icon: (
-      <StarSolidIcon
-        dataTestid="notification-like-icon"
+      <HeartIcon
+        data-testid="notification-like-icon"
         className="size-5 text-[var(--color-like)]"
       />
     ),
@@ -87,7 +87,10 @@ function NotificationList() {
   }, [attempt]);
 
   return (
-    <section aria-labelledby="notifications-title" className="px-4 py-5 md:px-6">
+    <section
+      aria-labelledby="notifications-title"
+      className="px-4 py-5 md:px-6"
+    >
       <h1 id="notifications-title" className="mb-4 text-xl font-bold">
         通知
       </h1>
@@ -118,7 +121,10 @@ function NotificationList() {
               const { icon, message } = notificationTypes[notification.type];
 
               return (
-                <li key={notification.id} className="flex items-start gap-3 p-4">
+                <li
+                  key={notification.id}
+                  className="flex items-start gap-3 p-4"
+                >
                   <span aria-hidden="true" className="mt-0.5 shrink-0">
                     {icon}
                   </span>

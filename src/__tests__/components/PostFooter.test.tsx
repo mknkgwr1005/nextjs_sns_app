@@ -62,9 +62,8 @@ describe("ボタンの動作確認", () => {
       userId: 1,
     });
     // 色がついているか確認する
-    const likeIcon = screen.getByTestId("like-icon");
     await waitFor(() => {
-      expect(likeIcon).toHaveClass("text-yellow-400");
+      expect(screen.getByTestId("like-icon")).toHaveClass("text-[var(--color-like)]");
     });
     // いいねの解除ができるか
     await userEvent.click(likeBtn);
@@ -74,7 +73,7 @@ describe("ボタンの動作確認", () => {
       userId: 1,
     });
     await waitFor(() => {
-      expect(likeIcon).toHaveClass("text-gray-500 hover:text-gray-700");
+      expect(screen.getByTestId("like-icon")).toHaveClass("text-gray-500 hover:text-gray-700");
     });
   });
 
