@@ -2,129 +2,148 @@
 
 import Home from "@/components/Home";
 import Loader from "@/components/Loader";
+import ReplyIcon from "@/components/icons/ReplyIcon";
+import RepostIcon from "@/components/icons/RepostIcon";
+import StarSolidIcon from "@/components/icons/StarSolidIcon";
 import { useAuth } from "@/context/auth";
 import apiClient from "@/lib/apiClient";
-import { fetchLatestPosts } from "@/lib/latestPosts";
-import StarSolidIcon from "@/components/icons/StarSolidIcon";
-import RepostIcon from "@/components/icons/RepostIcon";
-import type { PostDataType } from "@/types/PostDataType";
-import type { PostStatusesData } from "@/types/PostStatusesData";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
-const postLength = 10;
-const emptyStatuses: PostStatusesData = {
-  statuses: [],
-  likes: [],
-  reposts: [],
+type Notification = {
+  id: number;
+  type: "LIKE" | "REPOST" | "REPLY";
+  createdAt: string;
+  actor: { username: string };
+  post: { content: string };
 };
+
+type NotificationState =
+  | { status: "loading" }
+  | { status: "error" }
+  | { status: "loaded"; notifications: Notification[] };
+
+const notificationTypes = {
+  LIKE: {
+    message: "があなたの投稿にいいねしました",
+    icon: (
+      <StarSolidIcon
+        dataTestid="notification-like-icon"
+        className="size-5 text-[var(--color-like)]"
+      />
+    ),
+  },
+  REPOST: {
+    message: "があなたの投稿をリポストしました",
+    icon: (
+      <RepostIcon
+        dataTestid="notification-repost-icon"
+        className="size-5 text-green-600"
+      />
+    ),
+  },
+  REPLY: {
+    message: "があなたの投稿に返信しました",
+    icon: <ReplyIcon className="size-5 text-[var(--color-text-muted)]" />,
+  },
+};
+
+const dateFormatter = new Intl.DateTimeFormat("ja-JP", {
+  dateStyle: "medium",
+  timeStyle: "short",
+});
 
 export default function NotificationsPage() {
   const { user, authLoading } = useAuth();
-  const [loading, setLoading] = useState(true);
-  const [latestPosts, setLatestPosts] = useState<PostDataType[]>([]);
-  const [postStatuses, setPostStatuses] =
-    useState<PostStatusesData>(emptyStatuses);
 
-  const fetchNotificationData = useCallback(async () => {
-    setLoading(true);
+  if (authLoading) return <Loader />;
+  if (!user) return <Home />;
 
-    if (!user) {
-      setLatestPosts([]);
-      setPostStatuses(emptyStatuses);
-      setLoading(false);
-      return;
-    }
+  return <NotificationList key={user.id} />;
+}
 
-    try {
-      const posts = await fetchLatestPosts({ postLength, showAllUsers: true });
-      setLatestPosts(posts);
-
-      const postIds = posts.map((postData) => postData.post.id);
-      if (postIds.length === 0) {
-        setPostStatuses(emptyStatuses);
-        return;
-      }
-
-      const { data: statuses } = await apiClient.post<PostStatusesData>(
-        "/posts/get_post_status",
-        {
-          postIds,
-          userId: user.id,
-        },
-      );
-      setPostStatuses(statuses); //array
-    } catch (error) {
-      console.error(error);
-      setLatestPosts([]);
-      setPostStatuses(emptyStatuses);
-    } finally {
-      setLoading(false);
-    }
-  }, [user]);
+function NotificationList() {
+  const [state, setState] = useState<NotificationState>({ status: "loading" });
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    if (authLoading) return;
-    void fetchNotificationData();
-  }, [authLoading, fetchNotificationData]);
+    const controller = new AbortController();
 
-  if (authLoading || loading) {
-    return <Loader />;
-  }
+    apiClient
+      .post<Notification[]>("/posts/get_notification", undefined, {
+        signal: controller.signal,
+      })
+      .then(({ data }) => {
+        if (!controller.signal.aborted) {
+          setState({ status: "loaded", notifications: data });
+        }
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setState({ status: "error" });
+        }
+      });
 
-  if (!user) {
-    return <Home />;
-  }
+    return () => controller.abort();
+  }, [attempt]);
 
   return (
-    <section
-      aria-labelledby="notifications-title"
-      className="px-4 py-5 md:px-6"
-    >
+    <section aria-labelledby="notifications-title" className="px-4 py-5 md:px-6">
       <h1 id="notifications-title" className="mb-4 text-xl font-bold">
         通知
       </h1>
-      <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
-        {latestPosts.length > 0 && postStatuses.statuses.length > 0 ? (
-          <>
-            {postStatuses.statuses.map((item: any) =>
-              item.authorId === user.id &&
-              (item.likes.length > 0 || item.reposts.length > 0) ? (
-                <div
-                  key={item.id}
-                  className="border-b border-[var(--color-border)] py-2"
-                >
-                  <p className="text-[8px] text-[var(--color-text-muted)]">
-                    {item.content}
-                  </p>
-                  <p className="mt-1 flex items-center gap-1">
-                    {item.likes.length > 0 ? (
-                      <>
-                        <StarSolidIcon
-                          dataTestid="notification-like-icon"
-                          className="size-3 text-[var(--color-like)]"
-                        />
-                        <span>いいねが{item.likes.length}つつきました</span>
-                      </>
-                    ) : null}
-
-                    {item.reposts.length > 0 ? (
-                      <>
-                        <RepostIcon
-                          dataTestid="notification-repost-icon"
-                          className="size-3 text-green-400"
-                        />
-                        <span>RTが{item.reposts.length}つつきました</span>
-                      </>
-                    ) : null}
-                  </p>
-                </div>
-              ) : null,
-            )}
-          </>
+      {state.status === "loading" && <Loader />}
+      {state.status === "error" && (
+        <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
+          <p role="alert">通知を取得できませんでした。</p>
+          <button
+            type="button"
+            className="mt-2 text-sm font-medium underline"
+            onClick={() => {
+              setState({ status: "loading" });
+              setAttempt((current) => current + 1);
+            }}
+          >
+            再読み込み
+          </button>
+        </div>
+      )}
+      {state.status === "loaded" &&
+        (state.notifications.length === 0 ? (
+          <p className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4 text-[var(--color-text-muted)]">
+            通知はありません。
+          </p>
         ) : (
-          <p>投稿がありません</p>
-        )}
-      </div>
+          <ul className="divide-y divide-[var(--color-border)] rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)]">
+            {state.notifications.map((notification) => {
+              const { icon, message } = notificationTypes[notification.type];
+
+              return (
+                <li key={notification.id} className="flex items-start gap-3 p-4">
+                  <span aria-hidden="true" className="mt-0.5 shrink-0">
+                    {icon}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="break-words text-sm">
+                      <strong>{notification.actor.username}</strong>
+                      {message}
+                    </p>
+                    {notification.post.content && (
+                      <p className="mt-1 line-clamp-2 break-words text-sm text-[var(--color-text-muted)]">
+                        {notification.post.content}
+                      </p>
+                    )}
+                    <time
+                      dateTime={notification.createdAt}
+                      className="mt-2 block text-xs text-[var(--color-text-muted)]"
+                    >
+                      {dateFormatter.format(new Date(notification.createdAt))}
+                    </time>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        ))}
     </section>
   );
 }
