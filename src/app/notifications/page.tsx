@@ -4,7 +4,7 @@ import Home from "@/components/Home";
 import Loader from "@/components/Loader";
 import ReplyIcon from "@/components/icons/ReplyIcon";
 import RepostIcon from "@/components/icons/RepostIcon";
-import StarSolidIcon from "@/components/icons/StarSolidIcon";
+import { HeartIcon } from "@heroicons/react/24/solid";
 import { useAuth } from "@/context/auth";
 import apiClient from "@/lib/apiClient";
 import { useEffect, useState } from "react";
@@ -26,8 +26,8 @@ const notificationTypes = {
   LIKE: {
     message: "があなたの投稿にいいねしました",
     icon: (
-      <StarSolidIcon
-        dataTestid="notification-like-icon"
+      <HeartIcon
+        data-testid="notification-like-icon"
         className="size-5 text-[var(--color-like)]"
       />
     ),

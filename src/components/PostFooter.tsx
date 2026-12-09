@@ -3,7 +3,8 @@ import * as React from "react";
 import { useEffect, useState } from "react";
 import CommentModal from "./Modals/CommentModal";
 import apiClient from "../lib/apiClient";
-import StarSolidIcon from "@/components//icons/StarSolidIcon";
+import { HeartIcon as HeartOutlineIcon } from "@heroicons/react/24/outline";
+import { HeartIcon as HeartSolidIcon } from "@heroicons/react/24/solid";
 import CommentIcon from "@/components//icons/CommentIcon";
 import RepostIcon from "./icons/RepostIcon";
 import TrashIcon from "./icons/TrashIcon";
@@ -114,6 +115,8 @@ export const PostFooter = ({
     }
   };
 
+  const LikeIcon = isLiked ? HeartSolidIcon : HeartOutlineIcon;
+
   return (
     <>
       <div>
@@ -154,15 +157,16 @@ export const PostFooter = ({
           <button
             id="like"
             aria-label="like"
+            aria-pressed={isLiked}
             className="buttonBase"
             onClick={handleAddLike}
           >
             <div className="flex gap-3">
-              <StarSolidIcon
-                dataTestid="like-icon"
+              <LikeIcon
+                data-testid="like-icon"
                 className={
                   isLiked
-                    ? "size-5 text-yellow-400"
+                    ? "size-5 text-[var(--color-like)]"
                     : "size-5 text-gray-500 hover:text-gray-700"
                 }
               />
