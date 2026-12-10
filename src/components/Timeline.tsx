@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useContext, useEffect, useState } from "react";
+import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import Post from "./Post";
 import { useAuth } from "../context/auth";
 import { PostDataType } from "../types/PostDataType";
@@ -28,13 +28,15 @@ const Timeline = () => {
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreviewUrl, setImagePreviewUrl] = useState<string>("");
   const { user, authLoading } = useAuth();
+  const userId = user?.id;
+  const lastAutomaticRequest = useRef<string | null>(null);
 
   /**
    * ポストの取得
    */
   const fetchLatestPost = useCallback(async () => {
     try {
-      if (!user) {
+      if (userId == null) {
         return;
       }
 
@@ -49,7 +51,7 @@ const Timeline = () => {
     } finally {
       setLoading(false);
     }
-  }, [showAllUsers, postLength, user]);
+  }, [showAllUsers, postLength, userId]);
 
   const loadMorePosts = useCallback(() => {
     setPostLength((currentLength) => currentLength + 10);
@@ -91,8 +93,16 @@ const Timeline = () => {
 
   useEffect(() => {
     if (authLoading) return;
-    fetchLatestPost();
-  }, [authLoading, fetchLatestPost]);
+    if (userId == null) {
+      lastAutomaticRequest.current = null;
+      return;
+    }
+
+    const requestKey = JSON.stringify([userId, showAllUsers, postLength]);
+    if (lastAutomaticRequest.current === requestKey) return;
+    lastAutomaticRequest.current = requestKey;
+    void fetchLatestPost();
+  }, [authLoading, fetchLatestPost, postLength, showAllUsers, userId]);
 
   useEffect(() => {
     const handlePostCreated = (event: Event) => {
