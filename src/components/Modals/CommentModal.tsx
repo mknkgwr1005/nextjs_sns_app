@@ -35,14 +35,19 @@ export const CommentModal = ({
     let active = true;
     const fetchParentPost = async () => {
       try {
-        const res = await apiClient.get(`/posts/get_parent_post/${parentId}`, {});
+        const res = await apiClient.get(
+          `/posts/get_parent_post/${parentId}`,
+          {},
+        );
         if (active) setParentPost(res.data);
       } catch {
         if (active) setParentPost(undefined);
       }
     };
     void fetchParentPost();
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [isOpen, parentId]);
 
   const handleSubmit = async (
@@ -53,9 +58,13 @@ export const CommentModal = ({
     setSubmitting(true);
     setSubmitError(false);
     try {
-      await apiClient.post(`/posts/reply/${parentId}`, {
-        content: postText.trim(),
-      });
+      await apiClient
+        .post(`/posts/reply/${parentId}`, {
+          content: postText.trim(),
+        })
+        .then(() => {
+          onClose();
+        });
       setPostText("");
       setPosted(true);
       fetchLatestPost();
@@ -70,7 +79,12 @@ export const CommentModal = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
-      <div role="dialog" aria-modal="true" aria-label="リプライ" className="bg-white rounded shadow-lg md:w-[650px] w-11/12 max-h-[90vh] overflow-y-auto">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="リプライ"
+        className="bg-white rounded shadow-lg md:w-[650px] w-11/12 max-h-[90vh] overflow-y-auto"
+      >
         <div className="sticky top-0 bg-white text-right border-b">
           <button
             aria-label="close-button"
@@ -103,20 +117,25 @@ export const CommentModal = ({
             />
           )}
 
-          {posted ? (
-            <p role="status">リプライを投稿しました。</p>
-          ) : (
+          {posted ? null : ( // <p role="status">リプライを投稿しました。</p>
             <div className="bg-white shadow-md rounded mb-4">
-              {submitError && <p role="alert">リプライを投稿できませんでした。</p>}
+              {submitError && (
+                <p role="alert">リプライを投稿できませんでした。</p>
+              )}
               <form>
                 {parentPost?.author.accountId && (
-                  <p id="reply-recipient" className="mb-2 break-all text-sm text-gray-500">
+                  <p
+                    id="reply-recipient"
+                    className="mb-2 break-all text-sm text-gray-500"
+                  >
                     返信先 @{parentPost.author.accountId}
                   </p>
                 )}
                 <textarea
                   aria-label="reply-content"
-                  aria-describedby={parentPost?.author.accountId ? "reply-recipient" : undefined}
+                  aria-describedby={
+                    parentPost?.author.accountId ? "reply-recipient" : undefined
+                  }
                   className="w-full h-24 p-2 border border-gray-300 rounded resize-none focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
                   placeholder="What's on your mind?"
                   value={postText}
