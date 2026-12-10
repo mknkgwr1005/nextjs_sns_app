@@ -2,7 +2,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| 版 | 1.0.0（2026-12-10） |
+| 版 | 1.1.0（2026-12-10） |
 | 担当 | 未指定 |
 | OpenAPI定義 | リポジトリ内に定義なし。入出力は Express ルーターと Prisma スキーマに基づく |
 
@@ -88,7 +88,14 @@
 | 401 | 認証エラー | `{ message }` |
 | 500 | 取得失敗 | `{ message }` |
 
-`post` に投稿データ、`author.profile`、`likes`、`replies` を含む。各リプライにも `likes` と `author.profile` を含む。通常投稿の `post` には `_count`（`replies`、`likes`、`reposts`）が付く。リポストでは `repostedBy.profile` も返す。`createdAt` は通常投稿なら投稿日時、リポストならリポスト日時。
+`post` に投稿データ、`author`、`likes`、`replies` を含む。各リプライにも `likes` と `author` を含む。通常投稿の `post` には `_count`（`replies`、`likes`、`reposts`）が付く。`createdAt` は通常投稿なら投稿日時、リポストならリポスト日時。
+
+| パス | 返却するフィールド |
+|---|---|
+| `post.author` | `username`、`accountId`、`profile` |
+| `post.replies[].author` | `username`、`accountId`、`profile` |
+| 各 `author.profile` | `profileImageUrl`。プロフィールがなければ `null` |
+| `repostedBy` | `username`。リポスト項目に付く |
 
 ### 4.2 GET `/api/posts/get_following_post`（フォロー中のポスト一覧）
 
@@ -169,10 +176,11 @@
 | 404 | 対象ユーザーなし | `{ message }` |
 | 500 | 取得失敗 | `{ message }` |
 
-一覧・プロフィールの一部では `User` を Prisma の全スカラー項目のまま展開しており、タイムラインの `author`・`repostedBy`、4.5 の `user`、4.7 の `author` にメールアドレスとパスワードハッシュが含まれる。これらは画面表示で使用しない。
+フォロー中一覧（4.2）、プロフィール（4.5）、ユーザー投稿一覧（4.7）には、`User` の全スカラー項目を展開する箇所がある。最新ポスト一覧（4.1）のユーザー項目は、4.1の返却フィールド表に従う。
 
 ## 5. 変更履歴
 
 | 日付 | 版 | 内容 |
 |---|---|---|
 | 2026-12-10 | 1.0.0 | 初版。Day1の計測対象5本と関連する取得API3本を記録 |
+| 2026-12-10 | 1.1.0 | 最新ポスト一覧の投稿者・返信者・リポストしたユーザーの返却項目を更新 |
