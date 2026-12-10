@@ -38,15 +38,17 @@ export const PostFooter = ({
 
   const handleDelete = async () => {
     try {
-      await apiClient.delete("/posts/delete_post", {
-        params: {
-          postId: postId,
-          authorId: authorId,
-          content: content,
-        },
-      });
-      fetchLatestPost();
-      window.alert("ポストを削除しました");
+      await apiClient
+        .delete("/posts/delete_post", {
+          params: {
+            postId: postId,
+            authorId: authorId,
+            content: content,
+          },
+        })
+        .then(() => {
+          fetchLatestPost();
+        });
     } catch (error) {
       window.alert(error);
     }
