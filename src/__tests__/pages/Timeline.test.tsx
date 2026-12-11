@@ -10,7 +10,8 @@ import { AuthContext } from "@/context/auth";
 import { commonContext } from "@/context/context";
 import apiClient from "@/lib/apiClient";
 import userEvent from "@testing-library/user-event";
-("@/lib/apiClient");
+import { defaultFallbackInView } from "react-intersection-observer";
+import { followingPosts, latestPosts } from "@/__mocks__/data/apiResponses";
 
 jest.mock("@/lib/apiClient", () => ({
   __esModule: true,
@@ -31,8 +32,13 @@ jest.mock("@/lib/supabaseClient", () => ({
 }));
 
 beforeAll(() => {
+  defaultFallbackInView(false);
   window.alert = jest.fn(); // alert をモック
   global.URL.createObjectURL = jest.fn(() => "blob:mocked-url");
+});
+
+afterAll(() => {
+  defaultFallbackInView(undefined);
 });
 
 describe("タイムライン表示", () => {
@@ -105,6 +111,7 @@ describe("タイムライン表示", () => {
     await waitFor(() => {
       expect(apiClient.get).toHaveBeenCalledWith("/posts/get_latest_post", {
         params: { postLength: 10 },
+        signal: undefined,
       });
     });
 
@@ -124,12 +131,47 @@ describe("タイムライン表示", () => {
         params: {
           postLength: 10,
         },
+        signal: undefined,
       });
     });
 
     await waitFor(() => {
       expect(screen.getByText("I am your follower.")).toBeInTheDocument();
     });
+  });
+
+  it("同じ件数のフォロー一覧に切り替えても最新のIDで一度だけ取得する", async () => {
+    const followingPost = followingPosts[0];
+    const { author, authorId, content, createdAt } = followingPost.post;
+    const updatedPost = {
+      ...followingPost,
+      post: { id: 42, author, authorId, content, createdAt },
+    };
+    jest.mocked(apiClient.get).mockResolvedValueOnce({ data: [updatedPost] });
+    jest.mocked(apiClient.post).mockClear();
+
+    await userEvent.click(screen.getByRole("button", { name: "following-only" }));
+    await screen.findByText(updatedPost.post.content);
+
+    const statusRequests = jest.mocked(apiClient.post).mock.calls
+      .filter(([url]) => url === "/posts/get_post_status")
+      .map(([, body]) => body);
+    expect(statusRequests).toEqual([{ postIds: [42], userId: 1 }]);
+  });
+
+  it("返信後は同じ投稿IDの反応を一度だけ再取得する", async () => {
+    await userEvent.click(screen.getByRole("button", { name: "replies" }));
+    const dialog = await screen.findByRole("dialog", { name: "リプライ" });
+    await userEvent.type(within(dialog).getByRole("textbox", { name: "reply-content" }), "テスト返信");
+    jest.mocked(apiClient.get).mockResolvedValueOnce({ data: [...latestPosts] });
+    jest.mocked(apiClient.post).mockClear();
+
+    await userEvent.click(within(dialog).getByRole("button", { name: "post-reply" }));
+
+    const statusRequests = jest.mocked(apiClient.post).mock.calls
+      .filter(([url]) => url === "/posts/get_post_status")
+      .map(([, body]) => body);
+    expect(statusRequests).toEqual([{ postIds: [latestPosts[0].post.id], userId: 1 }]);
   });
 
   it("投稿フォームが表示されるか", () => {
@@ -162,6 +204,7 @@ describe("タイムライン表示", () => {
           postIds: expect.any(Array),
           userId: 1,
         }),
+        expect.objectContaining({ signal: expect.any(AbortSignal) }),
       );
     });
 
@@ -206,6 +249,7 @@ describe("タイムライン表示", () => {
           postIds: expect.any(Array),
           userId: 1,
         }),
+        expect.objectContaining({ signal: expect.any(AbortSignal) }),
       );
     });
 
@@ -241,6 +285,7 @@ describe("タイムライン表示", () => {
         params: {
           postLength: 10,
         },
+        signal: undefined,
       });
     });
 

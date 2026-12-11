@@ -1,5 +1,12 @@
 "use client";
-import { useCallback, useContext, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import Post from "./Post";
 import { useAuth } from "../context/auth";
 import { PostDataType } from "../types/PostDataType";
@@ -18,7 +25,6 @@ const Timeline = () => {
   const [latestPosts, setLatestPosts] = useState<PostDataType[]>([]);
   const [showAllUsers, setShowAllUsers] = useState(true);
   const [loading, setLoading] = useState(true);
-  const [postIds, setPostIds] = useState<number[]>([]);
   const [postLength, setPostLength] = useState(10);
   const [postStatuses, setPostStatuses] = useState<PostStatusesData>({
     statuses: [],
@@ -61,35 +67,31 @@ const Timeline = () => {
    * ポストのいいね、リプライ、リポスト数の表示
    * 無限にAPIを呼ぶのを避けるため、useCallbackを使ってキャッシュに残しています
    */
-  const fetchPostStatus = useCallback(async () => {
-    const res = await apiClient.post("/posts/get_post_status", {
-      postIds: postIds,
-      userId: user?.id,
-    });
-    setPostStatuses(res.data);
-  }, [postIds, user?.id]);
 
-  //ポストのいいね数やリプライ数、リポスト数を取得するためにpostIdsをセットする
-  useEffect(() => {
-    if (user && latestPosts.length > 0) {
-      const ids = latestPosts.map((post) => post.post.id);
-      setPostIds(ids);
-    }
-  }, [user, latestPosts]);
+  const postIds = useMemo(
+    () => latestPosts.map(({ post }) => post.id),
+    [latestPosts],
+  );
 
   useEffect(() => {
-    // 条件①: userが存在する
-    // 条件②: latestPostsが空じゃない
-    // 条件③: postIds.lengthが期待通り
-    if (
-      user &&
-      latestPosts.length > 0 &&
-      postIds.length === latestPosts.length
-    ) {
-      // すべてそろったときだけ実行
-      fetchPostStatus();
-    }
-  }, [user, latestPosts, postIds.length, fetchPostStatus]);
+    if (userId == null || postIds.length === 0) return;
+
+    const controller = new AbortController();
+    void apiClient
+      .post<PostStatusesData>(
+        "/posts/get_post_status",
+        { postIds, userId },
+        { signal: controller.signal },
+      )
+      .then(({ data }) => {
+        if (!controller.signal.aborted) setPostStatuses(data);
+      })
+      .catch((error: unknown) => {
+        if (!controller.signal.aborted) console.error(error);
+      });
+
+    return () => controller.abort();
+  }, [postIds, userId]);
 
   useEffect(() => {
     if (authLoading) return;
@@ -109,7 +111,6 @@ const Timeline = () => {
       const createdPost = (event as CustomEvent<PostDataType>).detail;
       if (createdPost) {
         setLatestPosts((prevPosts) => [createdPost, ...prevPosts]);
-        setPostIds((prevPostIds) => [createdPost.post.id, ...prevPostIds]);
       } else {
         void fetchLatestPost();
       }
@@ -141,7 +142,6 @@ const Timeline = () => {
       });
 
       setLatestPosts((prevPosts) => [newPost.data, ...prevPosts]);
-      setPostIds((prevPostIds) => [newPost.data.post.id, ...prevPostIds]);
 
       setPostText("");
       setImageFile(null);
