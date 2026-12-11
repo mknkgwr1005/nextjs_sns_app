@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import "./globals.scss";
+import "./globals.css";
 import { AuthProvider } from "../context/auth";
 import { ContextProvider } from "../context/context";
 import LayoutWithSidebar from "@/components//LayoutWithSidebar";
